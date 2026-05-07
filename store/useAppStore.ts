@@ -1,13 +1,18 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Preferences, MealEntry, WeightEntry, ChatMessage } from './types';
+import type { Preferences, MealEntry, WeightEntry, ChatMessage, UserProfile } from './types';
 
 interface AppState {
   preferences: Preferences;
+  userProfile: UserProfile;
   meals: MealEntry[];
   weights: WeightEntry[];
   chatMessages: ChatMessage[];
+
+  // Profile actions
+  completeOnboarding: (profile: Omit<UserProfile, 'onboardingCompleted'>) => void;
+  updateUserProfile: (profile: Partial<UserProfile>) => void;
 
   // Preferences actions
   updatePreferences: (prefs: Partial<Preferences>) => void;
@@ -26,6 +31,19 @@ interface AppState {
   clearChat: () => void;
 }
 
+const defaultUserProfile: UserProfile = {
+  name: '',
+  age: 30,
+  gender: 'male',
+  heightCm: 170,
+  weight: 80,
+  goalWeight: 70,
+  activityLevel: 'moderately_active',
+  unit: 'kg',
+  heightUnit: 'cm',
+  onboardingCompleted: false,
+};
+
 const defaultPreferences: Preferences = {
   dailyCalorieGoal: 1800,
   startingWeight: 80,
@@ -33,15 +51,106 @@ const defaultPreferences: Preferences = {
   unit: 'kg',
   startDate: new Date().toISOString().split('T')[0],
   theme: 'dark',
+  tdee: 2300,
+  deficit: 500,
+  bmi: 0,
+  bmiCategory: 'Normal',
 };
+
+// Calculate BMI from height (cm) and weight (kg)
+function calculateBMI(heightCm: number, weightKg: number): { bmi: number; category: 'Underweight' | 'Normal' | 'Overweight' | 'Obese' } {
+  const heightM = heightCm / 100;
+  const bmi = weightKg / (heightM * heightM);
+  let category: 'Underweight' | 'Normal' | 'Overweight' | 'Obese';
+  if (bmi < 18.5) category = 'Underweight';
+  else if (bmi < 25) category = 'Normal';
+  else if (bmi < 30) category = 'Overweight';
+  else category = 'Obese';
+  return { bmi: Math.round(bmi * 10) / 10, category };
+}
+
+// Calculate TDEE using Mifflin-St Jeor equation
+function calculateTDEE(
+  weightKg: number,
+  heightCm: number,
+  age: number,
+  gender: 'male' | 'female',
+  activityLevel: 'sedentary' | 'lightly_active' | 'moderately_active' | 'very_active'
+): number {
+  // BMR (Mifflin-St Jeor)
+  let bmr: number;
+  if (gender === 'male') {
+    bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
+  } else {
+    bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
+  }
+
+  // Activity multipliers
+  const multipliers = {
+    sedentary: 1.2,
+    lightly_active: 1.375,
+    moderately_active: 1.55,
+    very_active: 1.725,
+  };
+
+  return Math.round(bmr * multipliers[activityLevel]);
+}
 
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
       preferences: defaultPreferences,
+      userProfile: defaultUserProfile,
       meals: [],
       weights: [],
       chatMessages: [],
+
+      completeOnboarding: (profile) => {
+        const weightKg = profile.unit === 'lbs' ? profile.weight * 0.453592 : profile.weight;
+        const { bmi, category } = calculateBMI(profile.heightCm, weightKg);
+        const tdee = calculateTDEE(weightKg, profile.heightCm, profile.age, profile.gender, profile.activityLevel);
+        const deficit = 500;
+        const dailyCalorieGoal = Math.max(1200, tdee - deficit);
+
+        set({
+          userProfile: { ...profile, onboardingCompleted: true },
+          preferences: {
+            ...get().preferences,
+            dailyCalorieGoal,
+            startingWeight: profile.weight,
+            goalWeight: profile.goalWeight,
+            unit: profile.unit,
+            startDate: new Date().toISOString().split('T')[0],
+            tdee,
+            deficit,
+            bmi,
+            bmiCategory: category,
+          },
+        });
+      },
+
+      updateUserProfile: (profile) =>
+        set((state) => {
+          const newProfile = { ...state.userProfile, ...profile };
+          const weightKg = newProfile.unit === 'lbs' ? newProfile.weight * 0.453592 : newProfile.weight;
+          const { bmi, category } = calculateBMI(newProfile.heightCm, weightKg);
+          const tdee = calculateTDEE(weightKg, newProfile.heightCm, newProfile.age, newProfile.gender, newProfile.activityLevel);
+          const deficit = state.preferences.deficit || 500;
+          const dailyCalorieGoal = Math.max(1200, tdee - deficit);
+          return {
+            userProfile: newProfile,
+            preferences: {
+              ...state.preferences,
+              dailyCalorieGoal,
+              startingWeight: newProfile.weight,
+              goalWeight: newProfile.goalWeight,
+              unit: newProfile.unit,
+              tdee,
+              bmi,
+              bmiCategory: category,
+            },
+          };
+        }),
 
       updatePreferences: (prefs) =>
         set((state) => ({

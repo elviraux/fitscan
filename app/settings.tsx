@@ -2,31 +2,53 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, Pressable, TextInput, Alert } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import Svg, { Path } from 'react-native-svg';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { useAppStore } from '@/store/useAppStore';
+
+function getBmiColor(category: string): string {
+  switch (category) {
+    case 'Underweight': return '#3B82F6';
+    case 'Normal': return Colors.success;
+    case 'Overweight': return Colors.warning;
+    case 'Obese': return Colors.error;
+    default: return Colors.textSecondary;
+  }
+}
 
 export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const preferences = useAppStore((s) => s.preferences);
   const updatePreferences = useAppStore((s) => s.updatePreferences);
+  const updateUserProfile = useAppStore((s) => s.updateUserProfile);
   const clearChat = useAppStore((s) => s.clearChat);
 
-  const [calorieGoal, setCalorieGoal] = useState(preferences.dailyCalorieGoal.toString());
   const [startWeight, setStartWeight] = useState(preferences.startingWeight.toString());
   const [goalWeight, setGoalWeight] = useState(preferences.goalWeight.toString());
   const [unit, setUnit] = useState<'kg' | 'lbs'>(preferences.unit);
+  const [deficit, setDeficit] = useState((preferences.deficit || 500).toString());
 
   const handleSave = () => {
-    const goal = parseInt(calorieGoal) || 1800;
+    const deficitVal = parseInt(deficit) || 500;
     const start = parseFloat(startWeight) || 80;
     const goalW = parseFloat(goalWeight) || 70;
 
+    // Recalculate with new deficit
+    const tdee = preferences.tdee || 2300;
+    const newGoal = Math.max(1200, tdee - deficitVal);
+
     updatePreferences({
-      dailyCalorieGoal: goal,
+      dailyCalorieGoal: newGoal,
       startingWeight: start,
+      goalWeight: goalW,
+      unit,
+      deficit: deficitVal,
+    });
+
+    updateUserProfile({
+      weight: start,
       goalWeight: goalW,
       unit,
     });
@@ -41,6 +63,22 @@ export default function SettingsScreen() {
     ]);
   };
 
+  const handleResetOnboarding = () => {
+    Alert.alert('Reset Profile', 'This will take you through the setup again.', [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Reset',
+        style: 'destructive',
+        onPress: () => {
+          updateUserProfile({ onboardingCompleted: false } as any);
+          router.replace('/onboarding');
+        },
+      },
+    ]);
+  };
+
+  const bmiColor = getBmiColor(preferences.bmiCategory || 'Normal');
+
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: Colors.background }}
@@ -53,21 +91,186 @@ export default function SettingsScreen() {
           alignItems: 'center',
           justifyContent: 'space-between',
           paddingHorizontal: 20,
-          marginBottom: 32,
+          marginBottom: 24,
         }}
       >
         <Pressable onPress={() => router.back()} hitSlop={12}>
-          <Ionicons name="close" size={28} color={Colors.text} />
+          <Svg width={28} height={28} viewBox="0 0 24 24" fill="none">
+            <Path d="M18 6L6 18M6 6l12 12" stroke={Colors.text} strokeWidth={2} strokeLinecap="round" />
+          </Svg>
         </Pressable>
         <Text style={{ fontFamily: Fonts.bold, fontSize: 18, color: Colors.text }}>Settings</Text>
         <View style={{ width: 28 }} />
       </View>
 
       <View style={{ paddingHorizontal: 20 }}>
-        {/* Calorie Goal */}
+        {/* BMI & TDEE Card */}
+        <View
+          style={{
+            backgroundColor: Colors.surface,
+            borderRadius: 18,
+            padding: 20,
+            marginBottom: 24,
+            borderCurve: 'continuous',
+          }}
+        >
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: Colors.text, marginBottom: 16 }}>
+            Your Metrics
+          </Text>
+
+          {/* BMI */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: 8,
+                  backgroundColor: bmiColor + '20',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontFamily: Fonts.bold, fontSize: 11, color: bmiColor }}>BMI</Text>
+              </View>
+              <Text style={{ fontFamily: Fonts.medium, fontSize: 14, color: Colors.textSecondary }}>
+                Body Mass Index
+              </Text>
+            </View>
+            <View style={{ alignItems: 'flex-end' }}>
+              <Text selectable style={{ fontFamily: Fonts.bold, fontSize: 20, color: Colors.text, fontVariant: ['tabular-nums'] }}>
+                {preferences.bmi?.toFixed(1) || '—'}
+              </Text>
+              <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: bmiColor }}>
+                {preferences.bmiCategory || 'Unknown'}
+              </Text>
+            </View>
+          </View>
+
+          {/* BMI Scale Bar */}
+          <View style={{ marginBottom: 18 }}>
+            <View style={{ flexDirection: 'row', height: 6, borderRadius: 3, overflow: 'hidden' }}>
+              <View style={{ flex: 18.5, backgroundColor: '#3B82F6' }} />
+              <View style={{ flex: 6.5, backgroundColor: Colors.success }} />
+              <View style={{ flex: 5, backgroundColor: Colors.warning }} />
+              <View style={{ flex: 10, backgroundColor: Colors.error }} />
+            </View>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 4 }}>
+              <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>18.5</Text>
+              <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>25</Text>
+              <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>30</Text>
+              <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>40+</Text>
+            </View>
+          </View>
+
+          {/* Divider */}
+          <View style={{ height: 1, backgroundColor: Colors.surfaceBorder, marginBottom: 14 }} />
+
+          {/* TDEE */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: 8,
+                  backgroundColor: Colors.accent + '20',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontSize: 14 }}>🔥</Text>
+              </View>
+              <View>
+                <Text style={{ fontFamily: Fonts.medium, fontSize: 14, color: Colors.textSecondary }}>
+                  TDEE
+                </Text>
+                <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted }}>
+                  Total Daily Energy
+                </Text>
+              </View>
+            </View>
+            <Text selectable style={{ fontFamily: Fonts.bold, fontSize: 20, color: Colors.text, fontVariant: ['tabular-nums'] }}>
+              {preferences.tdee || '—'} <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textMuted }}>kcal</Text>
+            </Text>
+          </View>
+
+          {/* Deficit */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: 8,
+                  backgroundColor: Colors.primary + '20',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontSize: 14 }}>📉</Text>
+              </View>
+              <View>
+                <Text style={{ fontFamily: Fonts.medium, fontSize: 14, color: Colors.textSecondary }}>
+                  Deficit
+                </Text>
+                <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted }}>
+                  ~0.5 kg/week loss
+                </Text>
+              </View>
+            </View>
+            <Text selectable style={{ fontFamily: Fonts.bold, fontSize: 20, color: Colors.accent, fontVariant: ['tabular-nums'] }}>
+              -{preferences.deficit || 500} <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textMuted }}>kcal</Text>
+            </Text>
+          </View>
+
+          {/* Divider */}
+          <View style={{ height: 1, backgroundColor: Colors.surfaceBorder, marginBottom: 14 }} />
+
+          {/* Daily Goal (Result) */}
+          <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <View
+                style={{
+                  width: 32,
+                  height: 32,
+                  borderRadius: 8,
+                  backgroundColor: Colors.primary + '20',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontSize: 14 }}>🎯</Text>
+              </View>
+              <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.text }}>
+                Daily Goal
+              </Text>
+            </View>
+            <Text selectable style={{ fontFamily: Fonts.bold, fontSize: 22, color: Colors.primary, fontVariant: ['tabular-nums'] }}>
+              {preferences.dailyCalorieGoal} <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textMuted }}>kcal</Text>
+            </Text>
+          </View>
+
+          {/* Explanation */}
+          <View
+            style={{
+              backgroundColor: Colors.surfaceLight,
+              borderRadius: 10,
+              padding: 12,
+              marginTop: 14,
+              borderCurve: 'continuous',
+            }}
+          >
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary, lineHeight: 18 }}>
+              Your goal is calculated as TDEE ({preferences.tdee} kcal) minus a {preferences.deficit || 500} kcal deficit = {preferences.dailyCalorieGoal} kcal/day.
+            </Text>
+          </View>
+        </View>
+
+        {/* Calorie Deficit Adjustment */}
         <View style={{ marginBottom: 24 }}>
           <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
-            Daily Calorie Goal
+            Daily Deficit (adjust your rate of loss)
           </Text>
           <View
             style={{
@@ -81,8 +284,8 @@ export default function SettingsScreen() {
             }}
           >
             <TextInput
-              value={calorieGoal}
-              onChangeText={setCalorieGoal}
+              value={deficit}
+              onChangeText={setDeficit}
               keyboardType="number-pad"
               style={{
                 flex: 1,
@@ -91,8 +294,11 @@ export default function SettingsScreen() {
                 color: Colors.text,
               }}
             />
-            <Text style={{ fontFamily: Fonts.regular, fontSize: 14, color: Colors.textSecondary }}>kcal</Text>
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 14, color: Colors.textSecondary }}>kcal/day deficit</Text>
           </View>
+          <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted, marginTop: 6 }}>
+            250 = ~0.25 kg/week • 500 = ~0.5 kg/week • 750 = ~0.75 kg/week
+          </Text>
         </View>
 
         {/* Starting Weight */}
@@ -222,6 +428,24 @@ export default function SettingsScreen() {
           })}
         >
           <Text style={{ fontFamily: Fonts.bold, fontSize: 17, color: '#fff' }}>Save Settings</Text>
+        </Pressable>
+
+        {/* Reset Profile */}
+        <Pressable
+          onPress={handleResetOnboarding}
+          style={({ pressed }) => ({
+            backgroundColor: Colors.surface,
+            borderRadius: 14,
+            paddingVertical: 16,
+            alignItems: 'center',
+            opacity: pressed ? 0.85 : 1,
+            borderCurve: 'continuous',
+            marginBottom: 12,
+          })}
+        >
+          <Text style={{ fontFamily: Fonts.semiBold, fontSize: 15, color: Colors.textSecondary }}>
+            Re-do Profile Setup
+          </Text>
         </Pressable>
 
         {/* Clear Chat */}

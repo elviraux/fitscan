@@ -1,3 +1,16 @@
+export interface UserProfile {
+  name: string;
+  age: number;
+  gender: 'male' | 'female';
+  heightCm: number;
+  weight: number;
+  goalWeight: number;
+  activityLevel: 'sedentary' | 'lightly_active' | 'moderately_active' | 'very_active';
+  unit: 'kg' | 'lbs';
+  heightUnit: 'cm' | 'ft';
+  onboardingCompleted: boolean;
+}
+
 export interface Preferences {
   dailyCalorieGoal: number;
   startingWeight: number;
@@ -5,6 +18,10 @@ export interface Preferences {
   unit: 'kg' | 'lbs';
   startDate: string;
   theme: 'dark' | 'light';
+  tdee: number;
+  deficit: number;
+  bmi: number;
+  bmiCategory: 'Underweight' | 'Normal' | 'Overweight' | 'Obese';
 }
 
 export interface MealEntry {

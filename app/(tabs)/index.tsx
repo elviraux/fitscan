@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, ScrollView, Pressable, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
-import Ionicons from '@expo/vector-icons/Ionicons';
+import Svg, { Path, Circle } from 'react-native-svg';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { useAppStore, useTodaysMeals, useTodaysCalories, useStreak } from '@/store/useAppStore';
@@ -10,10 +10,21 @@ import { CalorieRing } from '@/components/calorie-ring';
 import { DeficitBar } from '@/components/deficit-bar';
 import { MealCard } from '@/components/meal-card';
 
+function getBmiColor(category: string): string {
+  switch (category) {
+    case 'Underweight': return '#3B82F6';
+    case 'Normal': return Colors.success;
+    case 'Overweight': return Colors.warning;
+    case 'Obese': return Colors.error;
+    default: return Colors.textSecondary;
+  }
+}
+
 export default function HomeScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const preferences = useAppStore((s) => s.preferences);
+  const userProfile = useAppStore((s) => s.userProfile);
   const todaysMeals = useTodaysMeals();
   const todaysCalories = useTodaysCalories();
   const streak = useStreak();
@@ -55,8 +66,16 @@ export default function HomeScreen() {
               justifyContent: 'center',
             }}
           >
-            <Ionicons name="person" size={20} color={Colors.textSecondary} />
+            <Svg width={20} height={20} viewBox="0 0 24 24" fill="none">
+              <Circle cx="12" cy="8" r="4" stroke={Colors.textSecondary} strokeWidth={1.8} />
+              <Path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" stroke={Colors.textSecondary} strokeWidth={1.8} strokeLinecap="round" />
+            </Svg>
           </View>
+          {userProfile.name ? (
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 15, color: Colors.text }}>
+              Hi, {userProfile.name}
+            </Text>
+          ) : null}
           {streak > 0 && (
             <View
               style={{
@@ -81,7 +100,10 @@ export default function HomeScreen() {
           hitSlop={8}
           style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}
         >
-          <Ionicons name="settings-outline" size={22} color={Colors.textSecondary} />
+          <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
+            <Path d="M12 15a3 3 0 100-6 3 3 0 000 6z" stroke={Colors.textSecondary} strokeWidth={1.8} />
+            <Path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 01-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z" stroke={Colors.textSecondary} strokeWidth={1.8} />
+          </Svg>
         </Pressable>
       </View>
 
@@ -101,6 +123,52 @@ export default function HomeScreen() {
           <DeficitBar consumed={todaysCalories} goal={preferences.dailyCalorieGoal} />
         </View>
       </View>
+
+      {/* BMI & Goal Badge */}
+      {preferences.bmi > 0 && (
+        <View
+          style={{
+            backgroundColor: Colors.surface,
+            borderRadius: 14,
+            padding: 14,
+            marginBottom: 16,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            borderCurve: 'continuous',
+          }}
+        >
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+            <View
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 10,
+                backgroundColor: getBmiColor(preferences.bmiCategory || 'Normal') + '20',
+                alignItems: 'center',
+                justifyContent: 'center',
+                borderCurve: 'continuous',
+              }}
+            >
+              <Text style={{ fontFamily: Fonts.bold, fontSize: 10, color: getBmiColor(preferences.bmiCategory || 'Normal') }}>BMI</Text>
+            </View>
+            <View>
+              <Text selectable style={{ fontFamily: Fonts.bold, fontSize: 16, color: Colors.text, fontVariant: ['tabular-nums'] }}>
+                {preferences.bmi?.toFixed(1)}
+              </Text>
+              <Text style={{ fontFamily: Fonts.medium, fontSize: 11, color: getBmiColor(preferences.bmiCategory || 'Normal') }}>
+                {preferences.bmiCategory}
+              </Text>
+            </View>
+          </View>
+          <View style={{ alignItems: 'flex-end' }}>
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted }}>Daily Goal</Text>
+            <Text selectable style={{ fontFamily: Fonts.bold, fontSize: 15, color: Colors.primary, fontVariant: ['tabular-nums'] }}>
+              {preferences.dailyCalorieGoal} kcal
+            </Text>
+          </View>
+        </View>
+      )}
 
       {/* Today's Meals */}
       <View style={{ marginBottom: 16 }}>
@@ -125,7 +193,10 @@ export default function HomeScreen() {
               borderCurve: 'continuous',
             }}
           >
-            <Ionicons name="restaurant-outline" size={32} color={Colors.textMuted} />
+            <Svg width={32} height={32} viewBox="0 0 24 24" fill="none">
+              <Path d="M3 11h18M5 11V6a1 1 0 011-1h12a1 1 0 011 1v5M7 11v7a2 2 0 002 2h6a2 2 0 002-2v-7" stroke={Colors.textMuted} strokeWidth={1.5} strokeLinecap="round" />
+              <Path d="M12 5V3M8 5V4M16 5V4" stroke={Colors.textMuted} strokeWidth={1.5} strokeLinecap="round" />
+            </Svg>
             <Text style={{ fontFamily: Fonts.regular, fontSize: 14, color: Colors.textSecondary, marginTop: 8 }}>
               No meals logged today. Tap the camera to start.
             </Text>
@@ -211,7 +282,10 @@ export default function HomeScreen() {
             borderCurve: 'continuous',
           })}
         >
-          <Ionicons name="camera" size={22} color="#fff" />
+          <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
+            <Path d="M3 9a2 2 0 012-2h1.5l1.2-1.8A1 1 0 018.5 4.5h7a1 1 0 01.8.4L17.5 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" stroke="#fff" strokeWidth={1.8} />
+            <Circle cx={12} cy={13} r={3} stroke="#fff" strokeWidth={1.8} />
+          </Svg>
           <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: '#fff' }}>Log Food</Text>
         </Pressable>
         <Pressable
@@ -227,7 +301,10 @@ export default function HomeScreen() {
             borderCurve: 'continuous',
           })}
         >
-          <Ionicons name="scale-outline" size={22} color={Colors.text} />
+          <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
+            <Circle cx={12} cy={5} r={2} stroke={Colors.text} strokeWidth={1.8} />
+            <Path d="M5 21h14l-2-10a2 2 0 00-2-2H9a2 2 0 00-2 2L5 21z" stroke={Colors.text} strokeWidth={1.8} strokeLinejoin="round" />
+          </Svg>
           <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: Colors.text }}>Weight</Text>
         </Pressable>
         <Pressable
@@ -243,7 +320,12 @@ export default function HomeScreen() {
             borderCurve: 'continuous',
           })}
         >
-          <Ionicons name="chatbubbles-outline" size={22} color={Colors.text} />
+          <Svg width={22} height={22} viewBox="0 0 24 24" fill="none">
+            <Path d="M21 12c0 4.418-4.03 8-9 8a9.86 9.86 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" stroke={Colors.text} strokeWidth={1.8} />
+            <Circle cx={8} cy={12} r={1} fill={Colors.text} />
+            <Circle cx={12} cy={12} r={1} fill={Colors.text} />
+            <Circle cx={16} cy={12} r={1} fill={Colors.text} />
+          </Svg>
           <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: Colors.text }}>AI Chat</Text>
         </Pressable>
       </View>
