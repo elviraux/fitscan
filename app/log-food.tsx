@@ -1,4 +1,4 @@
-import React, { useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef, useEffect } from 'react';
 import {
   View,
   Text,
@@ -16,7 +16,7 @@ import * as ImagePicker from 'expo-image-picker';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { useAppStore } from '@/store/useAppStore';
-import { useImageAnalysis } from '@fastshot/ai';
+import { useImageAnalysis, useTextGeneration } from '@fastshot/ai';
 
 type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
 type InputMode = 'choose' | 'camera' | 'manual';
@@ -36,6 +36,7 @@ export default function LogFoodScreen() {
   const [inputMode, setInputMode] = useState<InputMode>('choose');
   const [photoUri, setPhotoUri] = useState<string | null>(null);
   const [foodName, setFoodName] = useState('');
+  const [portionText, setPortionText] = useState('');
   const [calories, setCalories] = useState('');
   const [baseCalories, setBaseCalories] = useState<number>(0);
   const [mealType, setMealType] = useState<MealType>('lunch');
@@ -43,8 +44,16 @@ export default function LogFoodScreen() {
   const [customWeight, setCustomWeight] = useState('');
   const [portionMode, setPortionMode] = useState<'multiplier' | 'weight'>('multiplier');
   const [analyzed, setAnalyzed] = useState(false);
+  const [aiEstimated, setAiEstimated] = useState(false);
+  const [isEstimating, setIsEstimating] = useState(false);
 
   const { analyzeImage, isLoading: isAnalyzing } = useImageAnalysis();
+  const { generateText } = useTextGeneration();
+
+  // Debounce timer ref for AI calorie estimation
+  const estimateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // Track whether user has manually edited calories (to avoid overwriting)
+  const userEditedCaloriesRef = useRef(false);
 
   const updateCaloriesFromPortion = useCallback((base: number, multiplier: number) => {
     const adjusted = Math.round(base * multiplier);
@@ -62,10 +71,74 @@ export default function LogFoodScreen() {
     setCustomWeight(weight);
     const grams = parseInt(weight) || 0;
     if (baseCalories > 0 && grams > 0) {
-      // Assume base calories are per 100g standard serving
       const adjusted = Math.round((baseCalories / 100) * grams);
       setCalories(adjusted.toString());
     }
+  };
+
+  // AI Calorie Estimation for manual entry
+  const estimateCalories = useCallback(async (food: string, portion: string) => {
+    if (!food.trim() || food.trim().length < 3) return;
+
+    setIsEstimating(true);
+    setAiEstimated(false);
+
+    try {
+      const portionInfo = portion.trim() ? `, portion: ${portion.trim()}` : ', standard serving size';
+      const prompt = `Estimate the calories for this food: "${food.trim()}"${portionInfo}. Respond with ONLY a single number representing the estimated calories (kcal). No text, no units, just the number. For example: 350`;
+
+      const response = await generateText(prompt);
+
+      if (response) {
+        const cleaned = response.trim().replace(/[^0-9]/g, '');
+        const cal = parseInt(cleaned);
+        if (cal > 0 && cal < 10000 && !userEditedCaloriesRef.current) {
+          setCalories(cal.toString());
+          setBaseCalories(cal);
+          setAiEstimated(true);
+        }
+      }
+    } catch (error) {
+      console.error('Calorie estimation error:', error);
+      // Silent fail — don't interrupt the user
+    } finally {
+      setIsEstimating(false);
+    }
+  }, [generateText]);
+
+  // Debounced trigger for calorie estimation when food name or portion changes
+  useEffect(() => {
+    if (inputMode !== 'manual') return;
+    if (userEditedCaloriesRef.current) return;
+
+    if (estimateTimerRef.current) {
+      clearTimeout(estimateTimerRef.current);
+    }
+
+    if (foodName.trim().length >= 3) {
+      estimateTimerRef.current = setTimeout(() => {
+        estimateCalories(foodName, portionText);
+      }, 900);
+    }
+
+    return () => {
+      if (estimateTimerRef.current) {
+        clearTimeout(estimateTimerRef.current);
+      }
+    };
+  }, [foodName, portionText, inputMode, estimateCalories]);
+
+  const handleFoodNameChange = (text: string) => {
+    setFoodName(text);
+    // Reset AI estimation flag when food name changes
+    userEditedCaloriesRef.current = false;
+    setAiEstimated(false);
+  };
+
+  const handlePortionTextChange = (text: string) => {
+    setPortionText(text);
+    userEditedCaloriesRef.current = false;
+    setAiEstimated(false);
   };
 
   const takePhoto = async () => {
@@ -163,6 +236,8 @@ export default function LogFoodScreen() {
 
   const handleManualCaloriesChange = (text: string) => {
     setCalories(text);
+    userEditedCaloriesRef.current = true;
+    setAiEstimated(false);
     const val = parseInt(text) || 0;
     setBaseCalories(val);
     setPortionMultiplier(1);
@@ -321,7 +396,7 @@ export default function LogFoodScreen() {
                   marginTop: 4,
                 }}
               >
-                Type food name, portion & calories
+                Type food name & AI estimates calories
               </Text>
             </View>
             <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
@@ -338,7 +413,7 @@ export default function LogFoodScreen() {
               textAlign: 'center',
             }}
           >
-            Tip: The camera option uses AI to auto-detect food and estimate calories
+            Tip: All modes use AI to auto-estimate calories for you
           </Text>
         </View>
       </ScrollView>
@@ -367,11 +442,14 @@ export default function LogFoodScreen() {
             setInputMode('choose');
             setPhotoUri(null);
             setFoodName('');
+            setPortionText('');
             setCalories('');
             setBaseCalories(0);
             setPortionMultiplier(1);
             setCustomWeight('');
             setAnalyzed(false);
+            setAiEstimated(false);
+            userEditedCaloriesRef.current = false;
           }}
           hitSlop={12}
         >
@@ -425,7 +503,7 @@ export default function LogFoodScreen() {
         </View>
       )}
 
-      {/* Manual entry icon */}
+      {/* Manual entry header */}
       {inputMode === 'manual' && (
         <View style={{ alignItems: 'center', marginBottom: 24 }}>
           <View
@@ -448,7 +526,7 @@ export default function LogFoodScreen() {
               marginTop: 10,
             }}
           >
-            Enter your meal details below
+            Type food name and AI estimates calories
           </Text>
         </View>
       )}
@@ -484,7 +562,7 @@ export default function LogFoodScreen() {
             <Ionicons name="restaurant" size={18} color={Colors.textMuted} style={{ marginRight: 10 }} />
             <TextInput
               value={foodName}
-              onChangeText={setFoodName}
+              onChangeText={handleFoodNameChange}
               placeholder="e.g. Grilled chicken salad"
               placeholderTextColor={Colors.textMuted}
               style={{
@@ -497,21 +575,92 @@ export default function LogFoodScreen() {
           </View>
         </View>
 
+        {/* Portion / Serving Description — only in manual mode */}
+        {inputMode === 'manual' && (
+          <View style={{ marginBottom: 16 }}>
+            <Text
+              style={{
+                fontFamily: Fonts.medium,
+                fontSize: 12,
+                color: Colors.textMuted,
+                marginBottom: 6,
+                marginLeft: 4,
+                textTransform: 'uppercase',
+                letterSpacing: 0.5,
+              }}
+            >
+              Portion <Text style={{ textTransform: 'none', fontSize: 11 }}>(optional, helps AI estimate)</Text>
+            </Text>
+            <View
+              style={{
+                backgroundColor: Colors.surface,
+                borderRadius: 14,
+                paddingHorizontal: 16,
+                paddingVertical: 14,
+                flexDirection: 'row',
+                alignItems: 'center',
+                borderCurve: 'continuous',
+              }}
+            >
+              <Ionicons name="resize" size={18} color={Colors.textMuted} style={{ marginRight: 10 }} />
+              <TextInput
+                value={portionText}
+                onChangeText={handlePortionTextChange}
+                placeholder="e.g. 1 large bowl, 200g, 2 slices"
+                placeholderTextColor={Colors.textMuted}
+                style={{
+                  flex: 1,
+                  fontFamily: Fonts.medium,
+                  fontSize: 15,
+                  color: Colors.text,
+                }}
+              />
+            </View>
+          </View>
+        )}
+
         {/* Calories */}
         <View style={{ marginBottom: 16 }}>
-          <Text
-            style={{
-              fontFamily: Fonts.medium,
-              fontSize: 12,
-              color: Colors.textMuted,
-              marginBottom: 6,
-              marginLeft: 4,
-              textTransform: 'uppercase',
-              letterSpacing: 0.5,
-            }}
-          >
-            Calories (per serving)
-          </Text>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+            <Text
+              style={{
+                fontFamily: Fonts.medium,
+                fontSize: 12,
+                color: Colors.textMuted,
+                marginLeft: 4,
+                textTransform: 'uppercase',
+                letterSpacing: 0.5,
+              }}
+            >
+              Calories
+            </Text>
+            {isEstimating && (
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                <ActivityIndicator size="small" color={Colors.primary} />
+                <Text style={{ fontFamily: Fonts.medium, fontSize: 11, color: Colors.primary }}>
+                  Estimating...
+                </Text>
+              </View>
+            )}
+            {aiEstimated && !isEstimating && (
+              <View
+                style={{
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 4,
+                  backgroundColor: Colors.primary + '18',
+                  paddingHorizontal: 8,
+                  paddingVertical: 3,
+                  borderRadius: 6,
+                }}
+              >
+                <Ionicons name="sparkles" size={12} color={Colors.primary} />
+                <Text style={{ fontFamily: Fonts.medium, fontSize: 11, color: Colors.primary }}>
+                  AI estimate
+                </Text>
+              </View>
+            )}
+          </View>
           <View
             style={{
               backgroundColor: Colors.surface,
@@ -521,6 +670,8 @@ export default function LogFoodScreen() {
               flexDirection: 'row',
               alignItems: 'center',
               borderCurve: 'continuous',
+              borderWidth: aiEstimated ? 1 : 0,
+              borderColor: aiEstimated ? Colors.primary + '40' : 'transparent',
             }}
           >
             <Ionicons name="flame" size={18} color={Colors.accent} style={{ marginRight: 10 }} />
@@ -541,232 +692,239 @@ export default function LogFoodScreen() {
               kcal
             </Text>
           </View>
+          {inputMode === 'manual' && !aiEstimated && !isEstimating && !calories && foodName.length < 3 && (
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted, marginTop: 6, marginLeft: 4 }}>
+              Type a food name above and calories will be estimated automatically
+            </Text>
+          )}
         </View>
 
-        {/* Portion Adjustment */}
-        <View style={{ marginBottom: 20 }}>
-          <Text
-            style={{
-              fontFamily: Fonts.medium,
-              fontSize: 12,
-              color: Colors.textMuted,
-              marginBottom: 6,
-              marginLeft: 4,
-              textTransform: 'uppercase',
-              letterSpacing: 0.5,
-            }}
-          >
-            Portion Size
-          </Text>
-
-          {/* Portion mode toggle */}
-          <View
-            style={{
-              flexDirection: 'row',
-              backgroundColor: Colors.surface,
-              borderRadius: 10,
-              padding: 3,
-              marginBottom: 12,
-              borderCurve: 'continuous',
-            }}
-          >
-            <Pressable
-              onPress={() => {
-                setPortionMode('multiplier');
-                if (baseCalories > 0) {
-                  updateCaloriesFromPortion(baseCalories, portionMultiplier);
-                }
-              }}
+        {/* Portion Adjustment — shown in camera mode or when base calories exist */}
+        {(inputMode === 'camera' || (inputMode === 'manual' && baseCalories > 0)) && (
+          <View style={{ marginBottom: 20 }}>
+            <Text
               style={{
-                flex: 1,
-                paddingVertical: 10,
-                borderRadius: 8,
-                alignItems: 'center',
-                backgroundColor: portionMode === 'multiplier' ? Colors.surfaceLight : 'transparent',
+                fontFamily: Fonts.medium,
+                fontSize: 12,
+                color: Colors.textMuted,
+                marginBottom: 6,
+                marginLeft: 4,
+                textTransform: 'uppercase',
+                letterSpacing: 0.5,
+              }}
+            >
+              Adjust Portion
+            </Text>
+
+            {/* Portion mode toggle */}
+            <View
+              style={{
+                flexDirection: 'row',
+                backgroundColor: Colors.surface,
+                borderRadius: 10,
+                padding: 3,
+                marginBottom: 12,
                 borderCurve: 'continuous',
               }}
             >
-              <Text
+              <Pressable
+                onPress={() => {
+                  setPortionMode('multiplier');
+                  if (baseCalories > 0) {
+                    updateCaloriesFromPortion(baseCalories, portionMultiplier);
+                  }
+                }}
                 style={{
-                  fontFamily: Fonts.medium,
-                  fontSize: 13,
-                  color: portionMode === 'multiplier' ? Colors.text : Colors.textMuted,
+                  flex: 1,
+                  paddingVertical: 10,
+                  borderRadius: 8,
+                  alignItems: 'center',
+                  backgroundColor: portionMode === 'multiplier' ? Colors.surfaceLight : 'transparent',
+                  borderCurve: 'continuous',
                 }}
               >
-                Servings
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => {
-                setPortionMode('weight');
-                if (customWeight && baseCalories > 0) {
-                  handleWeightChange(customWeight);
-                }
-              }}
-              style={{
-                flex: 1,
-                paddingVertical: 10,
-                borderRadius: 8,
-                alignItems: 'center',
-                backgroundColor: portionMode === 'weight' ? Colors.surfaceLight : 'transparent',
-                borderCurve: 'continuous',
-              }}
-            >
-              <Text
+                <Text
+                  style={{
+                    fontFamily: Fonts.medium,
+                    fontSize: 13,
+                    color: portionMode === 'multiplier' ? Colors.text : Colors.textMuted,
+                  }}
+                >
+                  Servings
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => {
+                  setPortionMode('weight');
+                  if (customWeight && baseCalories > 0) {
+                    handleWeightChange(customWeight);
+                  }
+                }}
                 style={{
-                  fontFamily: Fonts.medium,
-                  fontSize: 13,
-                  color: portionMode === 'weight' ? Colors.text : Colors.textMuted,
+                  flex: 1,
+                  paddingVertical: 10,
+                  borderRadius: 8,
+                  alignItems: 'center',
+                  backgroundColor: portionMode === 'weight' ? Colors.surfaceLight : 'transparent',
+                  borderCurve: 'continuous',
                 }}
               >
-                Weight (g)
-              </Text>
-            </Pressable>
-          </View>
+                <Text
+                  style={{
+                    fontFamily: Fonts.medium,
+                    fontSize: 13,
+                    color: portionMode === 'weight' ? Colors.text : Colors.textMuted,
+                  }}
+                >
+                  Weight (g)
+                </Text>
+              </Pressable>
+            </View>
 
-          {/* Serving multiplier presets */}
-          {portionMode === 'multiplier' && (
-            <View>
-              <ScrollView
-                horizontal
-                showsHorizontalScrollIndicator={false}
-                style={{ flexGrow: 0 }}
-                contentContainerStyle={{ gap: 8 }}
-              >
-                {PORTION_PRESETS.map((preset) => (
-                  <Pressable
-                    key={preset.value}
-                    onPress={() => handlePortionChange(preset.value)}
+            {/* Serving multiplier presets */}
+            {portionMode === 'multiplier' && (
+              <View>
+                <ScrollView
+                  horizontal
+                  showsHorizontalScrollIndicator={false}
+                  style={{ flexGrow: 0 }}
+                  contentContainerStyle={{ gap: 8 }}
+                >
+                  {PORTION_PRESETS.map((preset) => (
+                    <Pressable
+                      key={preset.value}
+                      onPress={() => handlePortionChange(preset.value)}
+                      style={{
+                        backgroundColor:
+                          portionMultiplier === preset.value ? Colors.primary : Colors.surface,
+                        paddingHorizontal: 18,
+                        paddingVertical: 10,
+                        borderRadius: 20,
+                        borderCurve: 'continuous',
+                      }}
+                    >
+                      <Text
+                        style={{
+                          fontFamily: Fonts.medium,
+                          fontSize: 14,
+                          color: portionMultiplier === preset.value ? '#fff' : Colors.textSecondary,
+                        }}
+                      >
+                        {preset.label}
+                      </Text>
+                    </Pressable>
+                  ))}
+                </ScrollView>
+
+                {/* Custom serving input */}
+                <View
+                  style={{
+                    flexDirection: 'row',
+                    alignItems: 'center',
+                    marginTop: 10,
+                    gap: 10,
+                  }}
+                >
+                  <View
                     style={{
-                      backgroundColor:
-                        portionMultiplier === preset.value ? Colors.primary : Colors.surface,
-                      paddingHorizontal: 18,
+                      flex: 1,
+                      backgroundColor: Colors.surface,
+                      borderRadius: 12,
+                      paddingHorizontal: 14,
                       paddingVertical: 10,
-                      borderRadius: 20,
+                      flexDirection: 'row',
+                      alignItems: 'center',
                       borderCurve: 'continuous',
                     }}
                   >
-                    <Text
+                    <Ionicons name="resize" size={16} color={Colors.textMuted} style={{ marginRight: 8 }} />
+                    <TextInput
+                      value={portionMultiplier !== 1 ? portionMultiplier.toString() : ''}
+                      onChangeText={(text) => {
+                        const val = parseFloat(text) || 0;
+                        setPortionMultiplier(val);
+                        if (baseCalories > 0 && val > 0) {
+                          updateCaloriesFromPortion(baseCalories, val);
+                        }
+                      }}
+                      placeholder="Custom (e.g. 1.5)"
+                      placeholderTextColor={Colors.textMuted}
+                      keyboardType="decimal-pad"
                       style={{
+                        flex: 1,
                         fontFamily: Fonts.medium,
                         fontSize: 14,
-                        color: portionMultiplier === preset.value ? '#fff' : Colors.textSecondary,
+                        color: Colors.text,
                       }}
-                    >
-                      {preset.label}
+                    />
+                    <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary }}>
+                      servings
                     </Text>
-                  </Pressable>
-                ))}
-              </ScrollView>
-
-              {/* Custom serving input */}
-              <View
-                style={{
-                  flexDirection: 'row',
-                  alignItems: 'center',
-                  marginTop: 10,
-                  gap: 10,
-                }}
-              >
-                <View
-                  style={{
-                    flex: 1,
-                    backgroundColor: Colors.surface,
-                    borderRadius: 12,
-                    paddingHorizontal: 14,
-                    paddingVertical: 10,
-                    flexDirection: 'row',
-                    alignItems: 'center',
-                    borderCurve: 'continuous',
-                  }}
-                >
-                  <Ionicons name="resize" size={16} color={Colors.textMuted} style={{ marginRight: 8 }} />
-                  <TextInput
-                    value={portionMultiplier !== 1 ? portionMultiplier.toString() : ''}
-                    onChangeText={(text) => {
-                      const val = parseFloat(text) || 0;
-                      setPortionMultiplier(val);
-                      if (baseCalories > 0 && val > 0) {
-                        updateCaloriesFromPortion(baseCalories, val);
-                      }
-                    }}
-                    placeholder="Custom (e.g. 1.5)"
-                    placeholderTextColor={Colors.textMuted}
-                    keyboardType="decimal-pad"
-                    style={{
-                      flex: 1,
-                      fontFamily: Fonts.medium,
-                      fontSize: 14,
-                      color: Colors.text,
-                    }}
-                  />
-                  <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary }}>
-                    servings
-                  </Text>
+                  </View>
                 </View>
               </View>
-            </View>
-          )}
+            )}
 
-          {/* Weight input */}
-          {portionMode === 'weight' && (
-            <View
-              style={{
-                backgroundColor: Colors.surface,
-                borderRadius: 12,
-                paddingHorizontal: 14,
-                paddingVertical: 10,
-                flexDirection: 'row',
-                alignItems: 'center',
-                borderCurve: 'continuous',
-              }}
-            >
-              <Ionicons name="scale-outline" size={16} color={Colors.textMuted} style={{ marginRight: 8 }} />
-              <TextInput
-                value={customWeight}
-                onChangeText={handleWeightChange}
-                placeholder="Enter weight in grams"
-                placeholderTextColor={Colors.textMuted}
-                keyboardType="number-pad"
+            {/* Weight input */}
+            {portionMode === 'weight' && (
+              <View
                 style={{
-                  flex: 1,
-                  fontFamily: Fonts.medium,
-                  fontSize: 14,
-                  color: Colors.text,
+                  backgroundColor: Colors.surface,
+                  borderRadius: 12,
+                  paddingHorizontal: 14,
+                  paddingVertical: 10,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  borderCurve: 'continuous',
                 }}
-              />
-              <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary }}>
-                g
-              </Text>
-            </View>
-          )}
+              >
+                <Ionicons name="scale-outline" size={16} color={Colors.textMuted} style={{ marginRight: 8 }} />
+                <TextInput
+                  value={customWeight}
+                  onChangeText={handleWeightChange}
+                  placeholder="Enter weight in grams"
+                  placeholderTextColor={Colors.textMuted}
+                  keyboardType="number-pad"
+                  style={{
+                    flex: 1,
+                    fontFamily: Fonts.medium,
+                    fontSize: 14,
+                    color: Colors.text,
+                  }}
+                />
+                <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary }}>
+                  g
+                </Text>
+              </View>
+            )}
 
-          {/* Calorie summary */}
-          {baseCalories > 0 && (portionMultiplier !== 1 || (portionMode === 'weight' && customWeight)) && (
-            <View
-              style={{
-                marginTop: 12,
-                backgroundColor: Colors.calorieRingBg,
-                borderRadius: 12,
-                paddingHorizontal: 14,
-                paddingVertical: 10,
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 8,
-                borderCurve: 'continuous',
-              }}
-            >
-              <Ionicons name="calculator" size={16} color={Colors.primary} />
-              <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: Colors.primary }}>
-                {baseCalories} kcal base ×{' '}
-                {portionMode === 'multiplier'
-                  ? `${portionMultiplier} servings`
-                  : `${customWeight}g / 100g`}{' '}
-                = <Text style={{ fontFamily: Fonts.bold }}>{calories} kcal</Text>
-              </Text>
-            </View>
-          )}
-        </View>
+            {/* Calorie summary */}
+            {baseCalories > 0 && (portionMultiplier !== 1 || (portionMode === 'weight' && customWeight)) && (
+              <View
+                style={{
+                  marginTop: 12,
+                  backgroundColor: Colors.calorieRingBg,
+                  borderRadius: 12,
+                  paddingHorizontal: 14,
+                  paddingVertical: 10,
+                  flexDirection: 'row',
+                  alignItems: 'center',
+                  gap: 8,
+                  borderCurve: 'continuous',
+                }}
+              >
+                <Ionicons name="calculator" size={16} color={Colors.primary} />
+                <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: Colors.primary }}>
+                  {baseCalories} kcal base ×{' '}
+                  {portionMode === 'multiplier'
+                    ? `${portionMultiplier} servings`
+                    : `${customWeight}g / 100g`}{' '}
+                  = <Text style={{ fontFamily: Fonts.bold }}>{calories} kcal</Text>
+                </Text>
+              </View>
+            )}
+          </View>
+        )}
 
         {/* Meal Type Selector */}
         <View style={{ marginBottom: 24 }}>
