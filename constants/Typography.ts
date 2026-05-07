@@ -4,6 +4,7 @@ import {
   Inter_600SemiBold,
   Inter_700Bold,
 } from "@expo-google-fonts/inter";
+import Ionicons from "@expo/vector-icons/Ionicons";
 
 // Font map passed to useFonts() in _layout.tsx
 export const FontMap = {
@@ -11,6 +12,7 @@ export const FontMap = {
   Inter_500Medium,
   Inter_600SemiBold,
   Inter_700Bold,
+  ...Ionicons.font,
 };
 
 // Semantic aliases used in styles throughout the app
