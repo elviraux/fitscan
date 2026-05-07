@@ -36,8 +36,7 @@
       ]
     ],
     "experiments": {
-      "typedRoutes": true,
-      "baseUrl": "/fae4784c-006a-436b-8826-2a6a29f1a8b9/dev-preview/"
+      "typedRoutes": true
     }
   }
 }
