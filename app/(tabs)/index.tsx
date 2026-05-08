@@ -170,6 +170,30 @@ export default function HomeScreen() {
         </View>
       )}
 
+      {/* Nursing note */}
+      {userProfile.isNursing && (
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            gap: 8,
+            backgroundColor: '#E91E63' + '12',
+            borderRadius: 12,
+            paddingHorizontal: 14,
+            paddingVertical: 10,
+            marginBottom: 16,
+            borderCurve: 'continuous',
+            borderWidth: 1,
+            borderColor: '#E91E63' + '25',
+          }}
+        >
+          <Text style={{ fontSize: 14 }}>🤱</Text>
+          <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: '#E91E63' }}>
+            +500 kcal for nursing included in your daily goal
+          </Text>
+        </View>
+      )}
+
       {/* Today's Meals */}
       <View style={{ marginBottom: 16 }}>
         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>

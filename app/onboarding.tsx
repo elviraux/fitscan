@@ -42,6 +42,7 @@ export default function OnboardingScreen() {
   const [goalWeight, setGoalWeight] = useState('');
   const [unit, setUnit] = useState<'kg' | 'lbs'>('kg');
   const [activityLevel, setActivityLevel] = useState<UserProfile['activityLevel']>('moderately_active');
+  const [isNursing, setIsNursing] = useState(false);
   const [error, setError] = useState('');
 
   const scrollRef = useRef<ScrollView>(null);
@@ -128,6 +129,7 @@ export default function OnboardingScreen() {
       activityLevel,
       unit,
       heightUnit,
+      isNursing: gender === 'female' ? isNursing : false,
     });
 
     router.replace('/(tabs)');
@@ -534,6 +536,74 @@ export default function OnboardingScreen() {
           </Pressable>
         ))}
       </View>
+
+      {/* Nursing / Breastfeeding option — only for female users */}
+      {gender === 'female' && (
+        <View style={{ gap: 10 }}>
+          <Text style={{ fontFamily: Fonts.semiBold, fontSize: 16, color: Colors.text }}>
+            Special Conditions
+          </Text>
+          <Pressable
+            onPress={() => setIsNursing(!isNursing)}
+            style={({ pressed }) => ({
+              backgroundColor: isNursing ? '#E91E63' + '18' : Colors.surface,
+              borderRadius: 14,
+              padding: 18,
+              borderCurve: 'continuous',
+              borderWidth: isNursing ? 2 : 1,
+              borderColor: isNursing ? '#E91E63' : Colors.surfaceBorder,
+              opacity: pressed ? 0.85 : 1,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 14,
+            })}
+          >
+            <View
+              style={{
+                width: 40,
+                height: 40,
+                borderRadius: 20,
+                backgroundColor: isNursing ? '#E91E63' + '25' : Colors.surfaceLight,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Text style={{ fontSize: 20 }}>🤱</Text>
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text
+                style={{
+                  fontFamily: Fonts.semiBold,
+                  fontSize: 16,
+                  color: isNursing ? '#E91E63' : Colors.text,
+                  marginBottom: 4,
+                }}
+              >
+                Nursing / Breastfeeding
+              </Text>
+              <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary }}>
+                Adds +500 kcal/day to support milk production
+              </Text>
+            </View>
+            <View
+              style={{
+                width: 24,
+                height: 24,
+                borderRadius: 12,
+                borderWidth: 2,
+                borderColor: isNursing ? '#E91E63' : Colors.surfaceBorder,
+                backgroundColor: isNursing ? '#E91E63' : 'transparent',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              {isNursing && (
+                <Text style={{ color: '#fff', fontSize: 14, fontWeight: '700' }}>✓</Text>
+              )}
+            </View>
+          </Pressable>
+        </View>
+      )}
     </View>
   );
 

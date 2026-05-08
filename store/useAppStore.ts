@@ -41,6 +41,7 @@ const defaultUserProfile: UserProfile = {
   activityLevel: 'moderately_active',
   unit: 'kg',
   heightUnit: 'cm',
+  isNursing: false,
   onboardingCompleted: false,
 };
 
@@ -110,7 +111,8 @@ export const useAppStore = create<AppState>()(
         const { bmi, category } = calculateBMI(profile.heightCm, weightKg);
         const tdee = calculateTDEE(weightKg, profile.heightCm, profile.age, profile.gender, profile.activityLevel);
         const deficit = 500;
-        const dailyCalorieGoal = Math.max(1200, tdee - deficit);
+        const nursingBonus = profile.isNursing ? 500 : 0;
+        const dailyCalorieGoal = Math.max(1200, tdee - deficit + nursingBonus);
 
         set({
           userProfile: { ...profile, onboardingCompleted: true },
@@ -136,7 +138,8 @@ export const useAppStore = create<AppState>()(
           const { bmi, category } = calculateBMI(newProfile.heightCm, weightKg);
           const tdee = calculateTDEE(weightKg, newProfile.heightCm, newProfile.age, newProfile.gender, newProfile.activityLevel);
           const deficit = state.preferences.deficit || 500;
-          const dailyCalorieGoal = Math.max(1200, tdee - deficit);
+          const nursingBonus = newProfile.isNursing ? 500 : 0;
+          const dailyCalorieGoal = Math.max(1200, tdee - deficit + nursingBonus);
           return {
             userProfile: newProfile,
             preferences: {

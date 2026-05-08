@@ -21,6 +21,7 @@ export default function SettingsScreen() {
   const insets = useSafeAreaInsets();
   const router = useRouter();
   const preferences = useAppStore((s) => s.preferences);
+  const userProfile = useAppStore((s) => s.userProfile);
   const updatePreferences = useAppStore((s) => s.updatePreferences);
   const updateUserProfile = useAppStore((s) => s.updateUserProfile);
   const clearChat = useAppStore((s) => s.clearChat);
@@ -29,15 +30,17 @@ export default function SettingsScreen() {
   const [goalWeight, setGoalWeight] = useState(preferences.goalWeight.toString());
   const [unit, setUnit] = useState<'kg' | 'lbs'>(preferences.unit);
   const [deficit, setDeficit] = useState((preferences.deficit || 500).toString());
+  const [isNursing, setIsNursing] = useState(userProfile.isNursing || false);
 
   const handleSave = () => {
     const deficitVal = parseInt(deficit) || 500;
     const start = parseFloat(startWeight) || 80;
     const goalW = parseFloat(goalWeight) || 70;
 
-    // Recalculate with new deficit
+    // Recalculate with new deficit and nursing adjustment
     const tdee = preferences.tdee || 2300;
-    const newGoal = Math.max(1200, tdee - deficitVal);
+    const nursingBonus = isNursing ? 500 : 0;
+    const newGoal = Math.max(1200, tdee - deficitVal + nursingBonus);
 
     updatePreferences({
       dailyCalorieGoal: newGoal,
@@ -51,6 +54,7 @@ export default function SettingsScreen() {
       weight: start,
       goalWeight: goalW,
       unit,
+      isNursing,
     });
 
     Alert.alert('Saved', 'Your settings have been updated.');
@@ -262,9 +266,32 @@ export default function SettingsScreen() {
             }}
           >
             <Text style={{ fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary, lineHeight: 18 }}>
-              Your goal is calculated as TDEE ({preferences.tdee} kcal) minus a {preferences.deficit || 500} kcal deficit = {preferences.dailyCalorieGoal} kcal/day.
+              Your goal is calculated as TDEE ({preferences.tdee} kcal) minus a {preferences.deficit || 500} kcal deficit{userProfile.isNursing ? ' plus 500 kcal for nursing' : ''} = {preferences.dailyCalorieGoal} kcal/day.
             </Text>
           </View>
+
+          {/* Nursing indicator */}
+          {userProfile.isNursing && (
+            <View
+              style={{
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 8,
+                backgroundColor: '#E91E63' + '15',
+                borderRadius: 10,
+                padding: 12,
+                marginTop: 10,
+                borderCurve: 'continuous',
+                borderWidth: 1,
+                borderColor: '#E91E63' + '30',
+              }}
+            >
+              <Text style={{ fontSize: 16 }}>🤱</Text>
+              <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: '#E91E63', flex: 1 }}>
+                +500 kcal/day for nursing included in your goal
+              </Text>
+            </View>
+          )}
         </View>
 
         {/* Calorie Deficit Adjustment */}
@@ -413,6 +440,74 @@ export default function SettingsScreen() {
             </Pressable>
           </View>
         </View>
+
+        {/* Nursing / Breastfeeding — only shown for female users */}
+        {userProfile.gender === 'female' && (
+          <View style={{ marginBottom: 32 }}>
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
+              Special Conditions
+            </Text>
+            <Pressable
+              onPress={() => setIsNursing(!isNursing)}
+              style={({ pressed }) => ({
+                backgroundColor: isNursing ? '#E91E63' + '18' : Colors.surface,
+                borderRadius: 14,
+                padding: 18,
+                borderCurve: 'continuous',
+                borderWidth: isNursing ? 2 : 1,
+                borderColor: isNursing ? '#E91E63' : Colors.surfaceBorder,
+                opacity: pressed ? 0.85 : 1,
+                flexDirection: 'row',
+                alignItems: 'center',
+                gap: 14,
+              })}
+            >
+              <View
+                style={{
+                  width: 40,
+                  height: 40,
+                  borderRadius: 20,
+                  backgroundColor: isNursing ? '#E91E63' + '25' : Colors.surfaceLight,
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                <Text style={{ fontSize: 20 }}>🤱</Text>
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text
+                  style={{
+                    fontFamily: Fonts.semiBold,
+                    fontSize: 16,
+                    color: isNursing ? '#E91E63' : Colors.text,
+                    marginBottom: 4,
+                  }}
+                >
+                  Nursing / Breastfeeding
+                </Text>
+                <Text style={{ fontFamily: Fonts.regular, fontSize: 13, color: Colors.textSecondary }}>
+                  Adds +500 kcal/day to your calorie goal
+                </Text>
+              </View>
+              <View
+                style={{
+                  width: 24,
+                  height: 24,
+                  borderRadius: 12,
+                  borderWidth: 2,
+                  borderColor: isNursing ? '#E91E63' : Colors.surfaceBorder,
+                  backgroundColor: isNursing ? '#E91E63' : 'transparent',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                }}
+              >
+                {isNursing && (
+                  <Text style={{ color: '#fff', fontSize: 14, fontWeight: '700' }}>✓</Text>
+                )}
+              </View>
+            </Pressable>
+          </View>
+        )}
 
         {/* Save Button */}
         <Pressable

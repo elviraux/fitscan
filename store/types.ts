@@ -8,6 +8,7 @@ export interface UserProfile {
   activityLevel: 'sedentary' | 'lightly_active' | 'moderately_active' | 'very_active';
   unit: 'kg' | 'lbs';
   heightUnit: 'cm' | 'ft';
+  isNursing: boolean;
   onboardingCompleted: boolean;
 }
 
