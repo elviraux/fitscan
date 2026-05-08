@@ -41,9 +41,25 @@ export interface WeightEntry {
   timestamp: string;
 }
 
+export interface ParsedMealItem {
+  foodName: string;
+  calories: number;
+  mealType: 'breakfast' | 'lunch' | 'dinner' | 'snack';
+  portion?: string;
+}
+
+export interface MealParseData {
+  meals: ParsedMealItem[];
+  date: string; // YYYY-MM-DD
+  dateLabel: string; // e.g. "yesterday", "Monday", "today"
+  totalCalories: number;
+  status: 'pending' | 'confirmed' | 'cancelled';
+}
+
 export interface ChatMessage {
   id: string;
   role: 'user' | 'assistant';
   content: string;
   timestamp: string;
+  mealData?: MealParseData;
 }
