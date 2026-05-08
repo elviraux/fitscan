@@ -16,10 +16,15 @@ import * as ImagePicker from 'expo-image-picker';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { useAppStore } from '@/store/useAppStore';
-import { useImageAnalysis, useTextGeneration } from '@fastshot/ai';
+import { useImageAnalysis, useTextGeneration, useAudioTranscription } from '@fastshot/ai';
+import {
+  useAudioRecorder,
+  AudioModule,
+  RecordingPresets,
+} from 'expo-audio';
 
 type MealType = 'breakfast' | 'lunch' | 'dinner' | 'snack';
-type InputMode = 'choose' | 'camera' | 'manual';
+type InputMode = 'choose' | 'camera' | 'manual' | 'voice';
 
 const PORTION_PRESETS = [
   { label: '0.5x', value: 0.5 },
@@ -47,8 +52,21 @@ export default function LogFoodScreen() {
   const [aiEstimated, setAiEstimated] = useState(false);
   const [isEstimating, setIsEstimating] = useState(false);
 
+  // Voice recording states
+  const [isRecording, setIsRecording] = useState(false);
+  const [isTranscribing, setIsTranscribing] = useState(false);
+  const [isParsing, setIsParsing] = useState(false);
+  const [transcriptionText, setTranscriptionText] = useState('');
+  const [voiceError, setVoiceError] = useState<string | null>(null);
+  const [recordingDuration, setRecordingDuration] = useState(0);
+  const durationTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
+
   const { analyzeImage, isLoading: isAnalyzing } = useImageAnalysis();
   const { generateText } = useTextGeneration();
+  const { transcribeAudio } = useAudioTranscription();
+
+  // Audio recorder setup
+  const audioRecorder = useAudioRecorder(RecordingPresets.HIGH_QUALITY);
 
   // Debounce timer ref for AI calorie estimation
   const estimateTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -100,7 +118,6 @@ export default function LogFoodScreen() {
       }
     } catch (error) {
       console.error('Calorie estimation error:', error);
-      // Silent fail — don't interrupt the user
     } finally {
       setIsEstimating(false);
     }
@@ -108,7 +125,7 @@ export default function LogFoodScreen() {
 
   // Debounced trigger for calorie estimation when food name or portion changes
   useEffect(() => {
-    if (inputMode !== 'manual') return;
+    if (inputMode !== 'manual' && inputMode !== 'voice') return;
     if (userEditedCaloriesRef.current) return;
 
     if (estimateTimerRef.current) {
@@ -130,7 +147,6 @@ export default function LogFoodScreen() {
 
   const handleFoodNameChange = (text: string) => {
     setFoodName(text);
-    // Reset AI estimation flag when food name changes
     userEditedCaloriesRef.current = false;
     setAiEstimated(false);
   };
@@ -214,6 +230,142 @@ export default function LogFoodScreen() {
     }
   };
 
+  // Voice recording functions
+  const startRecording = async () => {
+    setVoiceError(null);
+    setTranscriptionText('');
+
+    try {
+      const status = await AudioModule.requestRecordingPermissionsAsync();
+      if (!status.granted) {
+        Alert.alert('Permission needed', 'Microphone access is required for voice dictation.');
+        return;
+      }
+
+      await audioRecorder.prepareToRecordAsync();
+      audioRecorder.record();
+      setIsRecording(true);
+      setRecordingDuration(0);
+
+      // Start duration counter
+      durationTimerRef.current = setInterval(() => {
+        setRecordingDuration((prev) => prev + 1);
+      }, 1000);
+    } catch (error) {
+      console.error('Recording start error:', error);
+      setVoiceError('Could not start recording. Please check microphone permissions.');
+    }
+  };
+
+  const stopRecording = async () => {
+    if (!isRecording) return;
+
+    // Stop duration timer
+    if (durationTimerRef.current) {
+      clearInterval(durationTimerRef.current);
+      durationTimerRef.current = null;
+    }
+
+    setIsRecording(false);
+    setIsTranscribing(true);
+
+    try {
+      await audioRecorder.stop();
+      const uri = audioRecorder.uri;
+
+      if (!uri) {
+        setVoiceError('Recording failed. Please try again.');
+        setIsTranscribing(false);
+        return;
+      }
+
+      // Transcribe the audio
+      const transcription = await transcribeAudio({
+        audioUri: uri,
+        language: 'en',
+      });
+
+      if (!transcription || !transcription.trim()) {
+        setVoiceError('Could not understand the audio. Please try speaking more clearly.');
+        setIsTranscribing(false);
+        return;
+      }
+
+      setTranscriptionText(transcription);
+      setIsTranscribing(false);
+
+      // Parse the transcription to extract food details
+      await parseVoiceTranscription(transcription);
+    } catch (error) {
+      console.error('Recording/transcription error:', error);
+      setVoiceError('Failed to process recording. Please try again.');
+      setIsTranscribing(false);
+    }
+  };
+
+  const parseVoiceTranscription = async (text: string) => {
+    setIsParsing(true);
+
+    try {
+      const prompt = `Parse this food description and extract the food item details. The user said: "${text}"
+
+Respond in this EXACT format (no extra text):
+FOOD_NAME: [clean food name, max 5 words]
+PORTION: [portion size if mentioned, or "standard serving" if not]
+MEAL_TYPE: [one of: breakfast, lunch, dinner, snack - infer from context or food type]
+CALORIES: [estimated calories as a number]
+
+Be realistic with calorie estimates. Use standard portion sizes unless the user specified one.`;
+
+      const response = await generateText(prompt);
+
+      if (response) {
+        const nameMatch = response.match(/FOOD_NAME:\s*(.+)/i);
+        const portionMatch = response.match(/PORTION:\s*(.+)/i);
+        const mealTypeMatch = response.match(/MEAL_TYPE:\s*(.+)/i);
+        const calMatch = response.match(/CALORIES:\s*(\d+)/i);
+
+        if (nameMatch) {
+          setFoodName(nameMatch[1].trim());
+        }
+        if (portionMatch) {
+          const portion = portionMatch[1].trim();
+          if (portion.toLowerCase() !== 'standard serving') {
+            setPortionText(portion);
+          }
+        }
+        if (mealTypeMatch) {
+          const type = mealTypeMatch[1].trim().toLowerCase();
+          if (['breakfast', 'lunch', 'dinner', 'snack'].includes(type)) {
+            setMealType(type as MealType);
+          }
+        }
+        if (calMatch) {
+          const cal = parseInt(calMatch[1].trim());
+          if (cal > 0 && cal < 10000) {
+            setCalories(cal.toString());
+            setBaseCalories(cal);
+            setAiEstimated(true);
+          }
+        }
+      }
+    } catch (error) {
+      console.error('Voice parsing error:', error);
+      setVoiceError('Could not identify food from your description. You can edit the fields below.');
+    } finally {
+      setIsParsing(false);
+    }
+  };
+
+  // Cleanup timer on unmount
+  useEffect(() => {
+    return () => {
+      if (durationTimerRef.current) {
+        clearInterval(durationTimerRef.current);
+      }
+    };
+  }, []);
+
   const handleSave = () => {
     if (!foodName.trim()) {
       Alert.alert('Missing info', 'Please enter a food name.');
@@ -242,6 +394,29 @@ export default function LogFoodScreen() {
     setBaseCalories(val);
     setPortionMultiplier(1);
     setCustomWeight('');
+  };
+
+  const resetToChoose = () => {
+    setInputMode('choose');
+    setPhotoUri(null);
+    setFoodName('');
+    setPortionText('');
+    setCalories('');
+    setBaseCalories(0);
+    setPortionMultiplier(1);
+    setCustomWeight('');
+    setAnalyzed(false);
+    setAiEstimated(false);
+    setTranscriptionText('');
+    setVoiceError(null);
+    setRecordingDuration(0);
+    userEditedCaloriesRef.current = false;
+  };
+
+  const formatDuration = (seconds: number): string => {
+    const mins = Math.floor(seconds / 60);
+    const secs = seconds % 60;
+    return `${mins}:${secs.toString().padStart(2, '0')}`;
   };
 
   // Choose input mode screen
@@ -358,6 +533,50 @@ export default function LogFoodScreen() {
             <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
           </Pressable>
 
+          {/* Voice Dictation Option */}
+          <Pressable
+            onPress={() => setInputMode('voice')}
+            style={({ pressed }) => ({
+              backgroundColor: Colors.surface,
+              borderRadius: 20,
+              padding: 24,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 16,
+              opacity: pressed ? 0.85 : 1,
+              borderCurve: 'continuous',
+            })}
+          >
+            <View
+              style={{
+                width: 56,
+                height: 56,
+                borderRadius: 28,
+                backgroundColor: '#E91E63',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Ionicons name="mic" size={26} color="#fff" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontFamily: Fonts.semiBold, fontSize: 17, color: Colors.text }}>
+                Voice Dictation
+              </Text>
+              <Text
+                style={{
+                  fontFamily: Fonts.regular,
+                  fontSize: 14,
+                  color: Colors.textSecondary,
+                  marginTop: 4,
+                }}
+              >
+                Say what you ate & AI fills in the rest
+              </Text>
+            </View>
+            <Ionicons name="chevron-forward" size={20} color={Colors.textMuted} />
+          </Pressable>
+
           {/* Manual Entry Option */}
           <Pressable
             onPress={() => setInputMode('manual')}
@@ -420,7 +639,251 @@ export default function LogFoodScreen() {
     );
   }
 
-  // Camera or Manual entry mode — full form
+  // Voice dictation mode
+  if (inputMode === 'voice' && !foodName && !isParsing) {
+    return (
+      <ScrollView
+        style={{ flex: 1, backgroundColor: Colors.background }}
+        contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }}
+      >
+        {/* Header */}
+        <View
+          style={{
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            paddingHorizontal: 20,
+            marginBottom: 20,
+          }}
+        >
+          <Pressable onPress={resetToChoose} hitSlop={12}>
+            <Ionicons name="arrow-back" size={26} color={Colors.text} />
+          </Pressable>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 18, color: Colors.text }}>
+            Voice Dictation
+          </Text>
+          <Pressable onPress={() => router.back()} hitSlop={12}>
+            <Ionicons name="close" size={24} color={Colors.textSecondary} />
+          </Pressable>
+        </View>
+
+        {/* Voice recording interface */}
+        <View style={{ alignItems: 'center', paddingHorizontal: 20, paddingTop: 40 }}>
+          {/* Microphone visual */}
+          <View
+            style={{
+              width: 120,
+              height: 120,
+              borderRadius: 60,
+              backgroundColor: isRecording ? 'rgba(233,30,99,0.15)' : Colors.surfaceLight,
+              alignItems: 'center',
+              justifyContent: 'center',
+              marginBottom: 24,
+              borderWidth: isRecording ? 3 : 0,
+              borderColor: '#E91E63',
+            }}
+          >
+            {isTranscribing || isParsing ? (
+              <ActivityIndicator size="large" color="#E91E63" />
+            ) : (
+              <Ionicons
+                name={isRecording ? 'radio' : 'mic'}
+                size={48}
+                color={isRecording ? '#E91E63' : Colors.textSecondary}
+              />
+            )}
+          </View>
+
+          {/* Status text */}
+          {!isRecording && !isTranscribing && !isParsing && !voiceError && (
+            <>
+              <Text
+                style={{
+                  fontFamily: Fonts.semiBold,
+                  fontSize: 18,
+                  color: Colors.text,
+                  textAlign: 'center',
+                  marginBottom: 8,
+                }}
+              >
+                Tap to start recording
+              </Text>
+              <Text
+                style={{
+                  fontFamily: Fonts.regular,
+                  fontSize: 14,
+                  color: Colors.textSecondary,
+                  textAlign: 'center',
+                  paddingHorizontal: 24,
+                  marginBottom: 32,
+                }}
+              >
+                {"Describe what you ate — e.g. \"I had a large bowl of oatmeal with berries for breakfast\""}
+              </Text>
+            </>
+          )}
+
+          {isRecording && (
+            <>
+              <Text
+                style={{
+                  fontFamily: Fonts.semiBold,
+                  fontSize: 18,
+                  color: '#E91E63',
+                  textAlign: 'center',
+                  marginBottom: 4,
+                }}
+              >
+                Recording...
+              </Text>
+              <Text
+                style={{
+                  fontFamily: Fonts.medium,
+                  fontSize: 24,
+                  color: Colors.text,
+                  fontVariant: ['tabular-nums'],
+                  marginBottom: 32,
+                }}
+              >
+                {formatDuration(recordingDuration)}
+              </Text>
+            </>
+          )}
+
+          {isTranscribing && (
+            <Text
+              style={{
+                fontFamily: Fonts.semiBold,
+                fontSize: 16,
+                color: Colors.textSecondary,
+                textAlign: 'center',
+                marginBottom: 32,
+              }}
+            >
+              Transcribing your voice...
+            </Text>
+          )}
+
+          {isParsing && (
+            <Text
+              style={{
+                fontFamily: Fonts.semiBold,
+                fontSize: 16,
+                color: Colors.textSecondary,
+                textAlign: 'center',
+                marginBottom: 32,
+              }}
+            >
+              Identifying food & estimating calories...
+            </Text>
+          )}
+
+          {/* Error state */}
+          {voiceError && (
+            <View
+              style={{
+                backgroundColor: 'rgba(239,68,68,0.1)',
+                borderRadius: 12,
+                paddingHorizontal: 16,
+                paddingVertical: 12,
+                marginBottom: 24,
+                borderCurve: 'continuous',
+              }}
+            >
+              <Text
+                style={{
+                  fontFamily: Fonts.medium,
+                  fontSize: 14,
+                  color: Colors.error,
+                  textAlign: 'center',
+                }}
+              >
+                {voiceError}
+              </Text>
+            </View>
+          )}
+
+          {/* Transcription preview */}
+          {transcriptionText && !isParsing && (
+            <View
+              style={{
+                backgroundColor: Colors.surface,
+                borderRadius: 14,
+                paddingHorizontal: 16,
+                paddingVertical: 14,
+                marginBottom: 24,
+                width: '100%',
+                borderCurve: 'continuous',
+                borderWidth: 1,
+                borderColor: Colors.surfaceBorder,
+              }}
+            >
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+                <Ionicons name="document-text-outline" size={14} color={Colors.textMuted} />
+                <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: Colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 }}>
+                  Transcription
+                </Text>
+              </View>
+              <Text
+                selectable
+                style={{
+                  fontFamily: Fonts.regular,
+                  fontSize: 15,
+                  color: Colors.text,
+                  lineHeight: 22,
+                }}
+              >
+                {transcriptionText}
+              </Text>
+            </View>
+          )}
+
+          {/* Record / Stop Button */}
+          {!isTranscribing && !isParsing && (
+            <Pressable
+              onPress={isRecording ? stopRecording : startRecording}
+              style={({ pressed }) => ({
+                backgroundColor: isRecording ? Colors.error : '#E91E63',
+                borderRadius: 16,
+                paddingVertical: 16,
+                paddingHorizontal: 32,
+                alignItems: 'center',
+                justifyContent: 'center',
+                flexDirection: 'row',
+                gap: 10,
+                opacity: pressed ? 0.85 : 1,
+                borderCurve: 'continuous',
+                width: '100%',
+              })}
+            >
+              <Ionicons
+                name={isRecording ? 'stop' : 'mic'}
+                size={22}
+                color="#fff"
+              />
+              <Text style={{ fontFamily: Fonts.bold, fontSize: 17, color: '#fff' }}>
+                {isRecording ? 'Stop Recording' : (voiceError || transcriptionText ? 'Try Again' : 'Start Recording')}
+              </Text>
+            </Pressable>
+          )}
+
+          {/* Switch to manual entry */}
+          {!isRecording && !isTranscribing && !isParsing && (
+            <Pressable
+              onPress={() => setInputMode('manual')}
+              style={{ marginTop: 20 }}
+            >
+              <Text style={{ fontFamily: Fonts.medium, fontSize: 14, color: Colors.textSecondary }}>
+                Or enter details manually
+              </Text>
+            </Pressable>
+          )}
+        </View>
+      </ScrollView>
+    );
+  }
+
+  // Camera, Manual, or Voice (after parsing) entry mode — full form
   return (
     <ScrollView
       style={{ flex: 1, backgroundColor: Colors.background }}
@@ -437,26 +900,11 @@ export default function LogFoodScreen() {
           marginBottom: 20,
         }}
       >
-        <Pressable
-          onPress={() => {
-            setInputMode('choose');
-            setPhotoUri(null);
-            setFoodName('');
-            setPortionText('');
-            setCalories('');
-            setBaseCalories(0);
-            setPortionMultiplier(1);
-            setCustomWeight('');
-            setAnalyzed(false);
-            setAiEstimated(false);
-            userEditedCaloriesRef.current = false;
-          }}
-          hitSlop={12}
-        >
+        <Pressable onPress={resetToChoose} hitSlop={12}>
           <Ionicons name="arrow-back" size={26} color={Colors.text} />
         </Pressable>
         <Text style={{ fontFamily: Fonts.bold, fontSize: 18, color: Colors.text }}>
-          {inputMode === 'manual' ? 'Manual Entry' : 'Log Food'}
+          {inputMode === 'manual' ? 'Manual Entry' : inputMode === 'voice' ? 'Voice Entry' : 'Log Food'}
         </Text>
         <Pressable onPress={() => router.back()} hitSlop={12}>
           <Ionicons name="close" size={24} color={Colors.textSecondary} />
@@ -500,6 +948,66 @@ export default function LogFoodScreen() {
               Retake photo
             </Text>
           </Pressable>
+        </View>
+      )}
+
+      {/* Voice entry header with transcription */}
+      {inputMode === 'voice' && (
+        <View style={{ paddingHorizontal: 20, marginBottom: 24 }}>
+          <View
+            style={{
+              backgroundColor: 'rgba(233,30,99,0.08)',
+              borderRadius: 14,
+              paddingHorizontal: 16,
+              paddingVertical: 14,
+              flexDirection: 'row',
+              alignItems: 'center',
+              gap: 12,
+              borderCurve: 'continuous',
+              borderWidth: 1,
+              borderColor: 'rgba(233,30,99,0.2)',
+            }}
+          >
+            <View
+              style={{
+                width: 36,
+                height: 36,
+                borderRadius: 18,
+                backgroundColor: 'rgba(233,30,99,0.15)',
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Ionicons name="mic" size={18} color="#E91E63" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: '#E91E63', marginBottom: 2 }}>
+                Voice detected
+              </Text>
+              <Text
+                style={{
+                  fontFamily: Fonts.regular,
+                  fontSize: 14,
+                  color: Colors.text,
+                  lineHeight: 20,
+                }}
+                numberOfLines={2}
+              >
+                {transcriptionText || 'Processing...'}
+              </Text>
+            </View>
+          </View>
+          <Text
+            style={{
+              fontFamily: Fonts.regular,
+              fontSize: 12,
+              color: Colors.textMuted,
+              marginTop: 8,
+              textAlign: 'center',
+            }}
+          >
+            Review and edit the details below before saving
+          </Text>
         </View>
       )}
 
@@ -575,8 +1083,8 @@ export default function LogFoodScreen() {
           </View>
         </View>
 
-        {/* Portion / Serving Description — only in manual mode */}
-        {inputMode === 'manual' && (
+        {/* Portion / Serving Description — in manual and voice mode */}
+        {(inputMode === 'manual' || inputMode === 'voice') && (
           <View style={{ marginBottom: 16 }}>
             <Text
               style={{
@@ -692,7 +1200,7 @@ export default function LogFoodScreen() {
               kcal
             </Text>
           </View>
-          {inputMode === 'manual' && !aiEstimated && !isEstimating && !calories && foodName.length < 3 && (
+          {(inputMode === 'manual' || inputMode === 'voice') && !aiEstimated && !isEstimating && !calories && foodName.length < 3 && (
             <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted, marginTop: 6, marginLeft: 4 }}>
               Type a food name above and calories will be estimated automatically
             </Text>
@@ -700,7 +1208,7 @@ export default function LogFoodScreen() {
         </View>
 
         {/* Portion Adjustment — shown in camera mode or when base calories exist */}
-        {(inputMode === 'camera' || (inputMode === 'manual' && baseCalories > 0)) && (
+        {(inputMode === 'camera' || ((inputMode === 'manual' || inputMode === 'voice') && baseCalories > 0)) && (
           <View style={{ marginBottom: 20 }}>
             <Text
               style={{
