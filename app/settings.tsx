@@ -6,6 +6,14 @@ import Svg, { Path } from 'react-native-svg';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { useAppStore } from '@/store/useAppStore';
+import type { UserProfile } from '@/store/types';
+
+const ACTIVITY_LEVELS: { value: UserProfile['activityLevel']; label: string; desc: string }[] = [
+  { value: 'sedentary', label: 'Sedentary', desc: 'Office job, minimal exercise' },
+  { value: 'lightly_active', label: 'Lightly Active', desc: 'Light exercise 1-3 days/week' },
+  { value: 'moderately_active', label: 'Moderately Active', desc: 'Exercise 3-5 days/week' },
+  { value: 'very_active', label: 'Very Active', desc: 'Intense exercise 6-7 days/week' },
+];
 
 function getBmiColor(category: string): string {
   switch (category) {
@@ -26,35 +34,87 @@ export default function SettingsScreen() {
   const updateUserProfile = useAppStore((s) => s.updateUserProfile);
   const clearChat = useAppStore((s) => s.clearChat);
 
+  // Profile fields
+  const [age, setAge] = useState(userProfile.age.toString());
+  const [gender, setGender] = useState<'male' | 'female'>(userProfile.gender);
+  const [heightCm, setHeightCm] = useState(userProfile.heightCm.toString());
+  const [heightFt, setHeightFt] = useState(
+    Math.floor(userProfile.heightCm / 2.54 / 12).toString()
+  );
+  const [heightIn, setHeightIn] = useState(
+    Math.round((userProfile.heightCm / 2.54) % 12).toString()
+  );
+  const [heightUnit, setHeightUnit] = useState<'cm' | 'ft'>(userProfile.heightUnit || 'cm');
   const [startWeight, setStartWeight] = useState(preferences.startingWeight.toString());
   const [goalWeight, setGoalWeight] = useState(preferences.goalWeight.toString());
   const [unit, setUnit] = useState<'kg' | 'lbs'>(preferences.unit);
   const [deficit, setDeficit] = useState((preferences.deficit || 500).toString());
+  const [activityLevel, setActivityLevel] = useState<UserProfile['activityLevel']>(
+    userProfile.activityLevel
+  );
   const [isNursing, setIsNursing] = useState(userProfile.isNursing || false);
 
   const handleSave = () => {
+    // Validate
+    const ageNum = parseInt(age) || 30;
+    if (ageNum < 13 || ageNum > 120) {
+      Alert.alert('Invalid Age', 'Please enter an age between 13 and 120.');
+      return;
+    }
+
+    let finalHeightCm: number;
+    if (heightUnit === 'ft') {
+      const ft = parseInt(heightFt) || 5;
+      const inc = parseInt(heightIn || '0') || 0;
+      finalHeightCm = Math.round((ft * 12 + inc) * 2.54);
+    } else {
+      finalHeightCm = parseFloat(heightCm) || 170;
+    }
+
+    if (finalHeightCm < 100 || finalHeightCm > 250) {
+      Alert.alert('Invalid Height', 'Please enter a valid height.');
+      return;
+    }
+
     const deficitVal = parseInt(deficit) || 500;
     const start = parseFloat(startWeight) || 80;
     const goalW = parseFloat(goalWeight) || 70;
 
-    // Recalculate with new deficit and nursing adjustment
-    const tdee = preferences.tdee || 2300;
-    const nursingBonus = isNursing ? 500 : 0;
-    const newGoal = Math.max(1200, tdee - deficitVal + nursingBonus);
+    // Clear nursing if gender switched to male
+    const nursingValue = gender === 'female' ? isNursing : false;
 
+    // Update user profile — this triggers TDEE/BMI/calorie goal recalculation in the store
+    updateUserProfile({
+      age: ageNum,
+      gender,
+      heightCm: finalHeightCm,
+      heightUnit,
+      weight: start,
+      goalWeight: goalW,
+      activityLevel,
+      unit,
+      isNursing: nursingValue,
+    });
+
+    // Also update preferences that aren't auto-calculated
     updatePreferences({
-      dailyCalorieGoal: newGoal,
       startingWeight: start,
       goalWeight: goalW,
       unit,
       deficit: deficitVal,
     });
 
-    updateUserProfile({
-      weight: start,
-      goalWeight: goalW,
-      unit,
-      isNursing,
+    // Recalculate the calorie goal with the new deficit value
+    // (updateUserProfile uses state.preferences.deficit which may not be updated yet)
+    const weightKg = unit === 'lbs' ? start * 0.453592 : start;
+    const tdee = calculateTDEELocal(weightKg, finalHeightCm, ageNum, gender, activityLevel);
+    const nursingBonus = nursingValue ? 500 : 0;
+    const newGoal = Math.max(1200, tdee - deficitVal + nursingBonus);
+
+    updatePreferences({
+      dailyCalorieGoal: newGoal,
+      tdee,
+      deficit: deficitVal,
     });
 
     Alert.alert('Saved', 'Your settings have been updated.');
@@ -87,6 +147,7 @@ export default function SettingsScreen() {
     <ScrollView
       style={{ flex: 1, backgroundColor: Colors.background }}
       contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 24 }}
+      keyboardShouldPersistTaps="handled"
     >
       {/* Header */}
       <View
@@ -294,157 +355,297 @@ export default function SettingsScreen() {
           )}
         </View>
 
-        {/* Calorie Deficit Adjustment */}
+        {/* Section: Personal Info */}
         <View style={{ marginBottom: 24 }}>
-          <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
-            Daily Deficit (adjust your rate of loss)
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: Colors.text, marginBottom: 16 }}>
+            Personal Info
           </Text>
-          <View
-            style={{
-              backgroundColor: Colors.surface,
-              borderRadius: 14,
-              paddingHorizontal: 16,
-              paddingVertical: 14,
-              flexDirection: 'row',
-              alignItems: 'center',
-              borderCurve: 'continuous',
-            }}
-          >
-            <TextInput
-              value={deficit}
-              onChangeText={setDeficit}
-              keyboardType="number-pad"
-              style={{
-                flex: 1,
-                fontFamily: Fonts.semiBold,
-                fontSize: 18,
-                color: Colors.text,
-              }}
-            />
-            <Text style={{ fontFamily: Fonts.regular, fontSize: 14, color: Colors.textSecondary }}>kcal/day deficit</Text>
-          </View>
-          <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted, marginTop: 6 }}>
-            250 = ~0.25 kg/week • 500 = ~0.5 kg/week • 750 = ~0.75 kg/week
-          </Text>
-        </View>
 
-        {/* Starting Weight */}
-        <View style={{ marginBottom: 24 }}>
-          <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
-            Starting Weight
-          </Text>
-          <View
-            style={{
-              backgroundColor: Colors.surface,
-              borderRadius: 14,
-              paddingHorizontal: 16,
-              paddingVertical: 14,
-              flexDirection: 'row',
-              alignItems: 'center',
-              borderCurve: 'continuous',
-            }}
-          >
-            <TextInput
-              value={startWeight}
-              onChangeText={setStartWeight}
-              keyboardType="decimal-pad"
-              style={{
-                flex: 1,
-                fontFamily: Fonts.semiBold,
-                fontSize: 18,
-                color: Colors.text,
-              }}
-            />
-            <Text style={{ fontFamily: Fonts.regular, fontSize: 14, color: Colors.textSecondary }}>{unit}</Text>
-          </View>
-        </View>
-
-        {/* Goal Weight */}
-        <View style={{ marginBottom: 24 }}>
-          <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
-            Goal Weight
-          </Text>
-          <View
-            style={{
-              backgroundColor: Colors.surface,
-              borderRadius: 14,
-              paddingHorizontal: 16,
-              paddingVertical: 14,
-              flexDirection: 'row',
-              alignItems: 'center',
-              borderCurve: 'continuous',
-            }}
-          >
-            <TextInput
-              value={goalWeight}
-              onChangeText={setGoalWeight}
-              keyboardType="decimal-pad"
-              style={{
-                flex: 1,
-                fontFamily: Fonts.semiBold,
-                fontSize: 18,
-                color: Colors.text,
-              }}
-            />
-            <Text style={{ fontFamily: Fonts.regular, fontSize: 14, color: Colors.textSecondary }}>{unit}</Text>
-          </View>
-        </View>
-
-        {/* Unit Toggle */}
-        <View style={{ marginBottom: 32 }}>
-          <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
-            Unit Preference
-          </Text>
-          <View style={{ flexDirection: 'row', gap: 10 }}>
-            <Pressable
-              onPress={() => setUnit('kg')}
-              style={{
-                flex: 1,
-                backgroundColor: unit === 'kg' ? Colors.primary : Colors.surface,
-                borderRadius: 12,
-                paddingVertical: 14,
-                alignItems: 'center',
-                borderCurve: 'continuous',
-              }}
-            >
-              <Text
-                style={{
-                  fontFamily: Fonts.semiBold,
-                  fontSize: 16,
-                  color: unit === 'kg' ? '#fff' : Colors.textSecondary,
-                }}
-              >
-                Kilograms (kg)
-              </Text>
-            </Pressable>
-            <Pressable
-              onPress={() => setUnit('lbs')}
-              style={{
-                flex: 1,
-                backgroundColor: unit === 'lbs' ? Colors.primary : Colors.surface,
-                borderRadius: 12,
-                paddingVertical: 14,
-                alignItems: 'center',
-                borderCurve: 'continuous',
-              }}
-            >
-              <Text
-                style={{
-                  fontFamily: Fonts.semiBold,
-                  fontSize: 16,
-                  color: unit === 'lbs' ? '#fff' : Colors.textSecondary,
-                }}
-              >
-                Pounds (lbs)
-              </Text>
-            </Pressable>
-          </View>
-        </View>
-
-        {/* Nursing / Breastfeeding — only shown for female users */}
-        {userProfile.gender === 'female' && (
-          <View style={{ marginBottom: 32 }}>
+          {/* Age */}
+          <View style={{ marginBottom: 16 }}>
             <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
+              Age
+            </Text>
+            <View style={inputContainer}>
+              <TextInput
+                value={age}
+                onChangeText={setAge}
+                keyboardType="number-pad"
+                placeholder="25"
+                placeholderTextColor={Colors.textMuted}
+                style={inputStyle}
+              />
+              <Text style={unitLabel}>years</Text>
+            </View>
+          </View>
+
+          {/* Gender */}
+          <View style={{ marginBottom: 16 }}>
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
+              Gender
+            </Text>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              <Pressable
+                onPress={() => {
+                  setGender('male');
+                  if (isNursing) setIsNursing(false);
+                }}
+                style={({ pressed }) => ({
+                  flex: 1,
+                  backgroundColor: gender === 'male' ? Colors.primary : Colors.surface,
+                  borderRadius: 12,
+                  paddingVertical: 14,
+                  alignItems: 'center',
+                  borderCurve: 'continuous',
+                  opacity: pressed ? 0.85 : 1,
+                  borderWidth: gender === 'male' ? 0 : 1,
+                  borderColor: Colors.surfaceBorder,
+                })}
+              >
+                <Text style={{ fontSize: 18, marginBottom: 4 }}>♂️</Text>
+                <Text
+                  style={{
+                    fontFamily: Fonts.semiBold,
+                    fontSize: 15,
+                    color: gender === 'male' ? '#fff' : Colors.textSecondary,
+                  }}
+                >
+                  Male
+                </Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setGender('female')}
+                style={({ pressed }) => ({
+                  flex: 1,
+                  backgroundColor: gender === 'female' ? Colors.primary : Colors.surface,
+                  borderRadius: 12,
+                  paddingVertical: 14,
+                  alignItems: 'center',
+                  borderCurve: 'continuous',
+                  opacity: pressed ? 0.85 : 1,
+                  borderWidth: gender === 'female' ? 0 : 1,
+                  borderColor: Colors.surfaceBorder,
+                })}
+              >
+                <Text style={{ fontSize: 18, marginBottom: 4 }}>♀️</Text>
+                <Text
+                  style={{
+                    fontFamily: Fonts.semiBold,
+                    fontSize: 15,
+                    color: gender === 'female' ? '#fff' : Colors.textSecondary,
+                  }}
+                >
+                  Female
+                </Text>
+              </Pressable>
+            </View>
+          </View>
+
+          {/* Height */}
+          <View style={{ marginBottom: 16 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary }}>
+                Height
+              </Text>
+              <View style={{ flexDirection: 'row', gap: 0, backgroundColor: Colors.surface, borderRadius: 8, overflow: 'hidden' }}>
+                <Pressable
+                  onPress={() => setHeightUnit('cm')}
+                  style={{
+                    paddingHorizontal: 12,
+                    paddingVertical: 6,
+                    backgroundColor: heightUnit === 'cm' ? Colors.primary : 'transparent',
+                    borderRadius: 6,
+                  }}
+                >
+                  <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: heightUnit === 'cm' ? '#fff' : Colors.textMuted }}>cm</Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setHeightUnit('ft')}
+                  style={{
+                    paddingHorizontal: 12,
+                    paddingVertical: 6,
+                    backgroundColor: heightUnit === 'ft' ? Colors.primary : 'transparent',
+                    borderRadius: 6,
+                  }}
+                >
+                  <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: heightUnit === 'ft' ? '#fff' : Colors.textMuted }}>ft/in</Text>
+                </Pressable>
+              </View>
+            </View>
+            {heightUnit === 'cm' ? (
+              <View style={inputContainer}>
+                <TextInput
+                  value={heightCm}
+                  onChangeText={setHeightCm}
+                  placeholder="170"
+                  placeholderTextColor={Colors.textMuted}
+                  keyboardType="number-pad"
+                  style={inputStyle}
+                />
+                <Text style={unitLabel}>cm</Text>
+              </View>
+            ) : (
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                <View style={[inputContainer, { flex: 1 }]}>
+                  <TextInput
+                    value={heightFt}
+                    onChangeText={setHeightFt}
+                    placeholder="5"
+                    placeholderTextColor={Colors.textMuted}
+                    keyboardType="number-pad"
+                    style={inputStyle}
+                  />
+                  <Text style={unitLabel}>ft</Text>
+                </View>
+                <View style={[inputContainer, { flex: 1 }]}>
+                  <TextInput
+                    value={heightIn}
+                    onChangeText={setHeightIn}
+                    placeholder="8"
+                    placeholderTextColor={Colors.textMuted}
+                    keyboardType="number-pad"
+                    style={inputStyle}
+                  />
+                  <Text style={unitLabel}>in</Text>
+                </View>
+              </View>
+            )}
+          </View>
+        </View>
+
+        {/* Section: Weight & Goals */}
+        <View style={{ marginBottom: 24 }}>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: Colors.text, marginBottom: 16 }}>
+            Weight & Goals
+          </Text>
+
+          {/* Current Weight */}
+          <View style={{ marginBottom: 16 }}>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary }}>
+                Current Weight
+              </Text>
+              <View style={{ flexDirection: 'row', gap: 0, backgroundColor: Colors.surface, borderRadius: 8, overflow: 'hidden' }}>
+                <Pressable
+                  onPress={() => setUnit('kg')}
+                  style={{
+                    paddingHorizontal: 12,
+                    paddingVertical: 6,
+                    backgroundColor: unit === 'kg' ? Colors.primary : 'transparent',
+                    borderRadius: 6,
+                  }}
+                >
+                  <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: unit === 'kg' ? '#fff' : Colors.textMuted }}>kg</Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setUnit('lbs')}
+                  style={{
+                    paddingHorizontal: 12,
+                    paddingVertical: 6,
+                    backgroundColor: unit === 'lbs' ? Colors.primary : 'transparent',
+                    borderRadius: 6,
+                  }}
+                >
+                  <Text style={{ fontFamily: Fonts.medium, fontSize: 12, color: unit === 'lbs' ? '#fff' : Colors.textMuted }}>lbs</Text>
+                </Pressable>
+              </View>
+            </View>
+            <View style={inputContainer}>
+              <TextInput
+                value={startWeight}
+                onChangeText={setStartWeight}
+                keyboardType="decimal-pad"
+                placeholder={unit === 'kg' ? '80' : '176'}
+                placeholderTextColor={Colors.textMuted}
+                style={inputStyle}
+              />
+              <Text style={unitLabel}>{unit}</Text>
+            </View>
+          </View>
+
+          {/* Goal Weight */}
+          <View style={{ marginBottom: 16 }}>
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
+              Goal Weight
+            </Text>
+            <View style={inputContainer}>
+              <TextInput
+                value={goalWeight}
+                onChangeText={setGoalWeight}
+                keyboardType="decimal-pad"
+                placeholder={unit === 'kg' ? '70' : '154'}
+                placeholderTextColor={Colors.textMuted}
+                style={inputStyle}
+              />
+              <Text style={unitLabel}>{unit}</Text>
+            </View>
+          </View>
+
+          {/* Calorie Deficit */}
+          <View>
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: Colors.textSecondary, marginBottom: 8 }}>
+              Daily Deficit
+            </Text>
+            <View style={inputContainer}>
+              <TextInput
+                value={deficit}
+                onChangeText={setDeficit}
+                keyboardType="number-pad"
+                placeholder="500"
+                placeholderTextColor={Colors.textMuted}
+                style={inputStyle}
+              />
+              <Text style={unitLabel}>kcal/day</Text>
+            </View>
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted, marginTop: 6 }}>
+              250 = ~0.25 kg/week • 500 = ~0.5 kg/week • 750 = ~0.75 kg/week
+            </Text>
+          </View>
+        </View>
+
+        {/* Section: Activity Level */}
+        <View style={{ marginBottom: 24 }}>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: Colors.text, marginBottom: 16 }}>
+            Activity Level
+          </Text>
+
+          <View style={{ gap: 8 }}>
+            {ACTIVITY_LEVELS.map((level) => (
+              <Pressable
+                key={level.value}
+                onPress={() => setActivityLevel(level.value)}
+                style={({ pressed }) => ({
+                  backgroundColor: activityLevel === level.value ? Colors.primary + '18' : Colors.surface,
+                  borderRadius: 14,
+                  padding: 16,
+                  borderCurve: 'continuous',
+                  borderWidth: activityLevel === level.value ? 2 : 1,
+                  borderColor: activityLevel === level.value ? Colors.primary : Colors.surfaceBorder,
+                  opacity: pressed ? 0.85 : 1,
+                })}
+              >
+                <Text
+                  style={{
+                    fontFamily: Fonts.semiBold,
+                    fontSize: 15,
+                    color: activityLevel === level.value ? Colors.primary : Colors.text,
+                    marginBottom: 2,
+                  }}
+                >
+                  {level.label}
+                </Text>
+                <Text style={{ fontFamily: Fonts.regular, fontSize: 12, color: Colors.textSecondary }}>
+                  {level.desc}
+                </Text>
+              </Pressable>
+            ))}
+          </View>
+        </View>
+
+        {/* Section: Special Conditions — only shown for female users */}
+        {gender === 'female' && (
+          <View style={{ marginBottom: 24 }}>
+            <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: Colors.text, marginBottom: 16 }}>
               Special Conditions
             </Text>
             <Pressable
@@ -565,3 +766,51 @@ export default function SettingsScreen() {
     </ScrollView>
   );
 }
+
+// Local TDEE calculation for immediate preview (mirrors store logic)
+function calculateTDEELocal(
+  weightKg: number,
+  heightCm: number,
+  age: number,
+  gender: 'male' | 'female',
+  activityLevel: 'sedentary' | 'lightly_active' | 'moderately_active' | 'very_active'
+): number {
+  let bmr: number;
+  if (gender === 'male') {
+    bmr = 10 * weightKg + 6.25 * heightCm - 5 * age + 5;
+  } else {
+    bmr = 10 * weightKg + 6.25 * heightCm - 5 * age - 161;
+  }
+  const multipliers = {
+    sedentary: 1.2,
+    lightly_active: 1.375,
+    moderately_active: 1.55,
+    very_active: 1.725,
+  };
+  return Math.round(bmr * multipliers[activityLevel]);
+}
+
+const inputContainer = {
+  backgroundColor: Colors.surface,
+  borderRadius: 14,
+  paddingHorizontal: 16,
+  paddingVertical: 14,
+  flexDirection: 'row' as const,
+  alignItems: 'center' as const,
+  borderCurve: 'continuous' as const,
+  borderWidth: 1,
+  borderColor: Colors.surfaceBorder,
+};
+
+const inputStyle = {
+  flex: 1,
+  fontFamily: Fonts.semiBold,
+  fontSize: 18,
+  color: Colors.text,
+};
+
+const unitLabel = {
+  fontFamily: Fonts.regular,
+  fontSize: 14,
+  color: Colors.textSecondary,
+};

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": 1778248809672,
+  "generatedAt": 1778249090672,
   "entries": {
     "Index@app/index.tsx:5": {
       "element": {
@@ -7716,2534 +7716,6 @@
         }
       ]
     },
-    "SettingsScreen@app/settings.tsx:87": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 87
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 88,
-              "col": 21,
-              "endCol": 22,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:92": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 92
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 94,
-              "col": 25,
-              "endCol": 30,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 95,
-              "col": 22,
-              "endCol": 30,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 96,
-              "col": 26,
-              "endCol": 41,
-              "raw": "'space-between'"
-            },
-            "paddingHorizontal": {
-              "line": 97,
-              "col": 29,
-              "endCol": 31,
-              "raw": "20"
-            },
-            "marginBottom": {
-              "line": 98,
-              "col": 24,
-              "endCol": 26,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:106": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 106
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 106,
-              "col": 57,
-              "endCol": 59,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:107": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 107
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "width": {
-              "line": 107,
-              "col": 30,
-              "endCol": 32,
-              "raw": "28"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:110": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 110
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "paddingHorizontal": {
-              "line": 110,
-              "col": 40,
-              "endCol": 42,
-              "raw": "20"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:112": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 112
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "borderRadius": {
-              "line": 115,
-              "col": 26,
-              "endCol": 28,
-              "raw": "18"
-            },
-            "padding": {
-              "line": 116,
-              "col": 21,
-              "endCol": 23,
-              "raw": "20"
-            },
-            "marginBottom": {
-              "line": 117,
-              "col": 26,
-              "endCol": 28,
-              "raw": "24"
-            },
-            "borderCurve": {
-              "line": 118,
-              "col": 25,
-              "endCol": 37,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:121": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 121
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 121,
-              "col": 59,
-              "endCol": 61,
-              "raw": "16"
-            },
-            "marginBottom": {
-              "line": 121,
-              "col": 97,
-              "endCol": 99,
-              "raw": "16"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:126": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 126
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 126,
-              "col": 40,
-              "endCol": 45,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 126,
-              "col": 59,
-              "endCol": 67,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 126,
-              "col": 85,
-              "endCol": 100,
-              "raw": "'space-between'"
-            },
-            "marginBottom": {
-              "line": 126,
-              "col": 116,
-              "endCol": 118,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:127": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 127
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 127,
-              "col": 42,
-              "endCol": 47,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 127,
-              "col": 61,
-              "endCol": 69,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 127,
-              "col": 76,
-              "endCol": 77,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:128": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 128
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "width": {
-              "line": 130,
-              "col": 25,
-              "endCol": 27,
-              "raw": "32"
-            },
-            "height": {
-              "line": 131,
-              "col": 26,
-              "endCol": 28,
-              "raw": "32"
-            },
-            "borderRadius": {
-              "line": 132,
-              "col": 32,
-              "endCol": 33,
-              "raw": "8"
-            },
-            "alignItems": {
-              "line": 134,
-              "col": 30,
-              "endCol": 38,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 135,
-              "col": 34,
-              "endCol": 42,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:138": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 138
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 138,
-              "col": 65,
-              "endCol": 67,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:140": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 140
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 140,
-              "col": 65,
-              "endCol": 67,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:144": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 144
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "alignItems": {
-              "line": 144,
-              "col": 39,
-              "endCol": 49,
-              "raw": "'flex-end'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:145": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 145
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 145,
-              "col": 74,
-              "endCol": 76,
-              "raw": "20"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:148": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 148
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 148,
-              "col": 65,
-              "endCol": 67,
-              "raw": "12"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:155": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 155
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "marginBottom": {
-              "line": 155,
-              "col": 39,
-              "endCol": 41,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:156": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 156
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 156,
-              "col": 42,
-              "endCol": 47,
-              "raw": "'row'"
-            },
-            "height": {
-              "line": 156,
-              "col": 57,
-              "endCol": 58,
-              "raw": "6"
-            },
-            "borderRadius": {
-              "line": 156,
-              "col": 74,
-              "endCol": 75,
-              "raw": "3"
-            },
-            "overflow": {
-              "line": 156,
-              "col": 87,
-              "endCol": 95,
-              "raw": "'hidden'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:157": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 157
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 157,
-              "col": 35,
-              "endCol": 39,
-              "raw": "18.5"
-            },
-            "backgroundColor": {
-              "line": 157,
-              "col": 58,
-              "endCol": 67,
-              "raw": "'#3B82F6'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:158": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 158
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 158,
-              "col": 35,
-              "endCol": 38,
-              "raw": "6.5"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:159": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 159
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 159,
-              "col": 35,
-              "endCol": 36,
-              "raw": "5"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:160": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 160
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 160,
-              "col": 35,
-              "endCol": 37,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:162": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 162
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 162,
-              "col": 42,
-              "endCol": 47,
-              "raw": "'row'"
-            },
-            "justifyContent": {
-              "line": 162,
-              "col": 65,
-              "endCol": 80,
-              "raw": "'space-between'"
-            },
-            "marginTop": {
-              "line": 162,
-              "col": 93,
-              "endCol": 94,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:163": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 163
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 163,
-              "col": 66,
-              "endCol": 68,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:164": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 164
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 164,
-              "col": 66,
-              "endCol": 68,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:165": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 165
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 165,
-              "col": 66,
-              "endCol": 68,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:166": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 166
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 166,
-              "col": 66,
-              "endCol": 68,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:171": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 171
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "height": {
-              "line": 171,
-              "col": 33,
-              "endCol": 34,
-              "raw": "1"
-            },
-            "marginBottom": {
-              "line": 171,
-              "col": 89,
-              "endCol": 91,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:174": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 174
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 174,
-              "col": 40,
-              "endCol": 45,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 174,
-              "col": 59,
-              "endCol": 67,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 174,
-              "col": 85,
-              "endCol": 100,
-              "raw": "'space-between'"
-            },
-            "marginBottom": {
-              "line": 174,
-              "col": 116,
-              "endCol": 118,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:175": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 175
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 175,
-              "col": 42,
-              "endCol": 47,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 175,
-              "col": 61,
-              "endCol": 69,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 175,
-              "col": 76,
-              "endCol": 77,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:176": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 176
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "width": {
-              "line": 178,
-              "col": 25,
-              "endCol": 27,
-              "raw": "32"
-            },
-            "height": {
-              "line": 179,
-              "col": 26,
-              "endCol": 28,
-              "raw": "32"
-            },
-            "borderRadius": {
-              "line": 180,
-              "col": 32,
-              "endCol": 33,
-              "raw": "8"
-            },
-            "alignItems": {
-              "line": 182,
-              "col": 30,
-              "endCol": 38,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 183,
-              "col": 34,
-              "endCol": 42,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:186": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 186
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 186,
-              "col": 41,
-              "endCol": 43,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:189": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 189
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 189,
-              "col": 67,
-              "endCol": 69,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:192": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 192
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 192,
-              "col": 68,
-              "endCol": 70,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:197": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 197
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 197,
-              "col": 72,
-              "endCol": 74,
-              "raw": "20"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:198": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 198
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 198,
-              "col": 92,
-              "endCol": 94,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:203": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 203
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 203,
-              "col": 40,
-              "endCol": 45,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 203,
-              "col": 59,
-              "endCol": 67,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 203,
-              "col": 85,
-              "endCol": 100,
-              "raw": "'space-between'"
-            },
-            "marginBottom": {
-              "line": 203,
-              "col": 116,
-              "endCol": 118,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:204": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 204
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 204,
-              "col": 42,
-              "endCol": 47,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 204,
-              "col": 61,
-              "endCol": 69,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 204,
-              "col": 76,
-              "endCol": 77,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:205": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 205
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "width": {
-              "line": 207,
-              "col": 25,
-              "endCol": 27,
-              "raw": "32"
-            },
-            "height": {
-              "line": 208,
-              "col": 26,
-              "endCol": 28,
-              "raw": "32"
-            },
-            "borderRadius": {
-              "line": 209,
-              "col": 32,
-              "endCol": 33,
-              "raw": "8"
-            },
-            "alignItems": {
-              "line": 211,
-              "col": 30,
-              "endCol": 38,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 212,
-              "col": 34,
-              "endCol": 42,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:215": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 215
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 215,
-              "col": 41,
-              "endCol": 43,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:218": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 218
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 218,
-              "col": 67,
-              "endCol": 69,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:221": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 221
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 221,
-              "col": 68,
-              "endCol": 70,
-              "raw": "11"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:226": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 226
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 226,
-              "col": 72,
-              "endCol": 74,
-              "raw": "20"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:227": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 227
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 227,
-              "col": 96,
-              "endCol": 98,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:232": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 232
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "height": {
-              "line": 232,
-              "col": 33,
-              "endCol": 34,
-              "raw": "1"
-            },
-            "marginBottom": {
-              "line": 232,
-              "col": 89,
-              "endCol": 91,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:235": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 235
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 235,
-              "col": 40,
-              "endCol": 45,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 235,
-              "col": 59,
-              "endCol": 67,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 235,
-              "col": 85,
-              "endCol": 100,
-              "raw": "'space-between'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:236": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 236
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 236,
-              "col": 42,
-              "endCol": 47,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 236,
-              "col": 61,
-              "endCol": 69,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 236,
-              "col": 76,
-              "endCol": 77,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:237": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 237
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "width": {
-              "line": 239,
-              "col": 25,
-              "endCol": 27,
-              "raw": "32"
-            },
-            "height": {
-              "line": 240,
-              "col": 26,
-              "endCol": 28,
-              "raw": "32"
-            },
-            "borderRadius": {
-              "line": 241,
-              "col": 32,
-              "endCol": 33,
-              "raw": "8"
-            },
-            "alignItems": {
-              "line": 243,
-              "col": 30,
-              "endCol": 38,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 244,
-              "col": 34,
-              "endCol": 42,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:247": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 247
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 247,
-              "col": 41,
-              "endCol": 43,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:249": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 249
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 249,
-              "col": 67,
-              "endCol": 69,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:253": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 253
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 253,
-              "col": 72,
-              "endCol": 74,
-              "raw": "22"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:254": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 254
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 254,
-              "col": 97,
-              "endCol": 99,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:259": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 259
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "borderRadius": {
-              "line": 262,
-              "col": 28,
-              "endCol": 30,
-              "raw": "10"
-            },
-            "padding": {
-              "line": 263,
-              "col": 23,
-              "endCol": 25,
-              "raw": "12"
-            },
-            "marginTop": {
-              "line": 264,
-              "col": 25,
-              "endCol": 27,
-              "raw": "14"
-            },
-            "borderCurve": {
-              "line": 265,
-              "col": 27,
-              "endCol": 39,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:268": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 268
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 268,
-              "col": 64,
-              "endCol": 66,
-              "raw": "12"
-            },
-            "lineHeight": {
-              "line": 268,
-              "col": 109,
-              "endCol": 111,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:275": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 275
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 277,
-              "col": 31,
-              "endCol": 36,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 278,
-              "col": 28,
-              "endCol": 36,
-              "raw": "'center'"
-            },
-            "gap": {
-              "line": 279,
-              "col": 21,
-              "endCol": 22,
-              "raw": "8"
-            },
-            "borderRadius": {
-              "line": 281,
-              "col": 30,
-              "endCol": 32,
-              "raw": "10"
-            },
-            "padding": {
-              "line": 282,
-              "col": 25,
-              "endCol": 27,
-              "raw": "12"
-            },
-            "marginTop": {
-              "line": 283,
-              "col": 27,
-              "endCol": 29,
-              "raw": "10"
-            },
-            "borderCurve": {
-              "line": 284,
-              "col": 29,
-              "endCol": 41,
-              "raw": "'continuous'"
-            },
-            "borderWidth": {
-              "line": 285,
-              "col": 29,
-              "endCol": 30,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:289": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 289
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 289,
-              "col": 39,
-              "endCol": 41,
-              "raw": "16"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:290": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 290
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 290,
-              "col": 65,
-              "endCol": 67,
-              "raw": "12"
-            },
-            "color": {
-              "line": 290,
-              "col": 76,
-              "endCol": 85,
-              "raw": "'#E91E63'"
-            },
-            "flex": {
-              "line": 290,
-              "col": 93,
-              "endCol": 94,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:298": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 298
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "marginBottom": {
-              "line": 298,
-              "col": 37,
-              "endCol": 39,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:299": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 299
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 299,
-              "col": 63,
-              "endCol": 65,
-              "raw": "14"
-            },
-            "marginBottom": {
-              "line": 299,
-              "col": 110,
-              "endCol": 111,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:302": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 302
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "borderRadius": {
-              "line": 305,
-              "col": 28,
-              "endCol": 30,
-              "raw": "14"
-            },
-            "paddingHorizontal": {
-              "line": 306,
-              "col": 33,
-              "endCol": 35,
-              "raw": "16"
-            },
-            "paddingVertical": {
-              "line": 307,
-              "col": 31,
-              "endCol": 33,
-              "raw": "14"
-            },
-            "flexDirection": {
-              "line": 308,
-              "col": 29,
-              "endCol": 34,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 309,
-              "col": 26,
-              "endCol": 34,
-              "raw": "'center'"
-            },
-            "borderCurve": {
-              "line": 310,
-              "col": 27,
-              "endCol": 39,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:313": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 313
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 318,
-              "col": 22,
-              "endCol": 23,
-              "raw": "1"
-            },
-            "fontSize": {
-              "line": 320,
-              "col": 26,
-              "endCol": 28,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:324": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 324
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 324,
-              "col": 64,
-              "endCol": 66,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:326": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 326
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 326,
-              "col": 62,
-              "endCol": 64,
-              "raw": "11"
-            },
-            "marginTop": {
-              "line": 326,
-              "col": 102,
-              "endCol": 103,
-              "raw": "6"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:332": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 332
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "marginBottom": {
-              "line": 332,
-              "col": 37,
-              "endCol": 39,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:333": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 333
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 333,
-              "col": 63,
-              "endCol": 65,
-              "raw": "14"
-            },
-            "marginBottom": {
-              "line": 333,
-              "col": 110,
-              "endCol": 111,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:336": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 336
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "borderRadius": {
-              "line": 339,
-              "col": 28,
-              "endCol": 30,
-              "raw": "14"
-            },
-            "paddingHorizontal": {
-              "line": 340,
-              "col": 33,
-              "endCol": 35,
-              "raw": "16"
-            },
-            "paddingVertical": {
-              "line": 341,
-              "col": 31,
-              "endCol": 33,
-              "raw": "14"
-            },
-            "flexDirection": {
-              "line": 342,
-              "col": 29,
-              "endCol": 34,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 343,
-              "col": 26,
-              "endCol": 34,
-              "raw": "'center'"
-            },
-            "borderCurve": {
-              "line": 344,
-              "col": 27,
-              "endCol": 39,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:347": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 347
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 352,
-              "col": 22,
-              "endCol": 23,
-              "raw": "1"
-            },
-            "fontSize": {
-              "line": 354,
-              "col": 26,
-              "endCol": 28,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:358": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 358
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 358,
-              "col": 64,
-              "endCol": 66,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:363": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 363
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "marginBottom": {
-              "line": 363,
-              "col": 37,
-              "endCol": 39,
-              "raw": "24"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:364": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 364
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 364,
-              "col": 63,
-              "endCol": 65,
-              "raw": "14"
-            },
-            "marginBottom": {
-              "line": 364,
-              "col": 110,
-              "endCol": 111,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:367": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 367
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "borderRadius": {
-              "line": 370,
-              "col": 28,
-              "endCol": 30,
-              "raw": "14"
-            },
-            "paddingHorizontal": {
-              "line": 371,
-              "col": 33,
-              "endCol": 35,
-              "raw": "16"
-            },
-            "paddingVertical": {
-              "line": 372,
-              "col": 31,
-              "endCol": 33,
-              "raw": "14"
-            },
-            "flexDirection": {
-              "line": 373,
-              "col": 29,
-              "endCol": 34,
-              "raw": "'row'"
-            },
-            "alignItems": {
-              "line": 374,
-              "col": 26,
-              "endCol": 34,
-              "raw": "'center'"
-            },
-            "borderCurve": {
-              "line": 375,
-              "col": 27,
-              "endCol": 39,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:378": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 378
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 383,
-              "col": 22,
-              "endCol": 23,
-              "raw": "1"
-            },
-            "fontSize": {
-              "line": 385,
-              "col": 26,
-              "endCol": 28,
-              "raw": "18"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:389": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 389
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 389,
-              "col": 64,
-              "endCol": 66,
-              "raw": "14"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:394": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 394
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "marginBottom": {
-              "line": 394,
-              "col": 37,
-              "endCol": 39,
-              "raw": "32"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:395": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 395
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 395,
-              "col": 63,
-              "endCol": 65,
-              "raw": "14"
-            },
-            "marginBottom": {
-              "line": 395,
-              "col": 110,
-              "endCol": 111,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:398": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 398
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flexDirection": {
-              "line": 398,
-              "col": 40,
-              "endCol": 45,
-              "raw": "'row'"
-            },
-            "gap": {
-              "line": 398,
-              "col": 52,
-              "endCol": 54,
-              "raw": "10"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:399": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 399
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 402,
-              "col": 22,
-              "endCol": 23,
-              "raw": "1"
-            },
-            "borderRadius": {
-              "line": 404,
-              "col": 30,
-              "endCol": 32,
-              "raw": "12"
-            },
-            "paddingVertical": {
-              "line": 405,
-              "col": 33,
-              "endCol": 35,
-              "raw": "14"
-            },
-            "alignItems": {
-              "line": 406,
-              "col": 28,
-              "endCol": 36,
-              "raw": "'center'"
-            },
-            "borderCurve": {
-              "line": 407,
-              "col": 29,
-              "endCol": 41,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:410": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 410
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 413,
-              "col": 28,
-              "endCol": 30,
-              "raw": "16"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:420": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 420
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 423,
-              "col": 22,
-              "endCol": 23,
-              "raw": "1"
-            },
-            "borderRadius": {
-              "line": 425,
-              "col": 30,
-              "endCol": 32,
-              "raw": "12"
-            },
-            "paddingVertical": {
-              "line": 426,
-              "col": 33,
-              "endCol": 35,
-              "raw": "14"
-            },
-            "alignItems": {
-              "line": 427,
-              "col": 28,
-              "endCol": 36,
-              "raw": "'center'"
-            },
-            "borderCurve": {
-              "line": 428,
-              "col": 29,
-              "endCol": 41,
-              "raw": "'continuous'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:431": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 431
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 434,
-              "col": 28,
-              "endCol": 30,
-              "raw": "16"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:446": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 446
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "marginBottom": {
-              "line": 446,
-              "col": 39,
-              "endCol": 41,
-              "raw": "32"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:447": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 447
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 447,
-              "col": 65,
-              "endCol": 67,
-              "raw": "14"
-            },
-            "marginBottom": {
-              "line": 447,
-              "col": 112,
-              "endCol": 113,
-              "raw": "8"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:450": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 450
-      },
-      "styles": [
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:465": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 465
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "width": {
-              "line": 467,
-              "col": 25,
-              "endCol": 27,
-              "raw": "40"
-            },
-            "height": {
-              "line": 468,
-              "col": 26,
-              "endCol": 28,
-              "raw": "40"
-            },
-            "borderRadius": {
-              "line": 469,
-              "col": 32,
-              "endCol": 34,
-              "raw": "20"
-            },
-            "alignItems": {
-              "line": 471,
-              "col": 30,
-              "endCol": 38,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 472,
-              "col": 34,
-              "endCol": 42,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:475": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 475
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 475,
-              "col": 41,
-              "endCol": 43,
-              "raw": "20"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:477": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 477
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "flex": {
-              "line": 477,
-              "col": 35,
-              "endCol": 36,
-              "raw": "1"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:478": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 478
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 481,
-              "col": 30,
-              "endCol": 32,
-              "raw": "16"
-            },
-            "marginBottom": {
-              "line": 483,
-              "col": 34,
-              "endCol": 35,
-              "raw": "4"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:488": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 488
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 488,
-              "col": 68,
-              "endCol": 70,
-              "raw": "13"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:492": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 492
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "width": {
-              "line": 494,
-              "col": 25,
-              "endCol": 27,
-              "raw": "24"
-            },
-            "height": {
-              "line": 495,
-              "col": 26,
-              "endCol": 28,
-              "raw": "24"
-            },
-            "borderRadius": {
-              "line": 496,
-              "col": 32,
-              "endCol": 34,
-              "raw": "12"
-            },
-            "borderWidth": {
-              "line": 497,
-              "col": 31,
-              "endCol": 32,
-              "raw": "2"
-            },
-            "alignItems": {
-              "line": 500,
-              "col": 30,
-              "endCol": 38,
-              "raw": "'center'"
-            },
-            "justifyContent": {
-              "line": 501,
-              "col": 34,
-              "endCol": 42,
-              "raw": "'center'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:505": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 505
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "color": {
-              "line": 505,
-              "col": 40,
-              "endCol": 46,
-              "raw": "'#fff'"
-            },
-            "fontSize": {
-              "line": 505,
-              "col": 58,
-              "endCol": 60,
-              "raw": "14"
-            },
-            "fontWeight": {
-              "line": 505,
-              "col": 74,
-              "endCol": 79,
-              "raw": "'700'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:513": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 513
-      },
-      "styles": [
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:525": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 525
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 525,
-              "col": 59,
-              "endCol": 61,
-              "raw": "17"
-            },
-            "color": {
-              "line": 525,
-              "col": 70,
-              "endCol": 76,
-              "raw": "'#fff'"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:529": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 529
-      },
-      "styles": [
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:541": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 541
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 541,
-              "col": 63,
-              "endCol": 65,
-              "raw": "15"
-            }
-          }
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:547": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 547
-      },
-      "styles": [
-        {
-          "origin": "dynamic",
-          "resolvable": false
-        }
-      ]
-    },
-    "SettingsScreen@app/settings.tsx:560": {
-      "element": {
-        "file": "app/settings.tsx",
-        "line": 560
-      },
-      "styles": [
-        {
-          "origin": "inline",
-          "file": "app/settings.tsx",
-          "properties": {
-            "fontSize": {
-              "line": 560,
-              "col": 63,
-              "endCol": 65,
-              "raw": "15"
-            }
-          }
-        }
-      ]
-    },
     "renderWelcome@app/onboarding.tsx:139": {
       "element": {
         "file": "app/onboarding.tsx",
@@ -12761,6 +10233,3172 @@
               "col": 97,
               "endCol": 98,
               "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:147": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 147
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flex": {
+              "line": 148,
+              "col": 21,
+              "endCol": 22,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:153": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 153
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 155,
+              "col": 25,
+              "endCol": 30,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 156,
+              "col": 22,
+              "endCol": 30,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 157,
+              "col": 26,
+              "endCol": 41,
+              "raw": "'space-between'"
+            },
+            "paddingHorizontal": {
+              "line": 158,
+              "col": 29,
+              "endCol": 31,
+              "raw": "20"
+            },
+            "marginBottom": {
+              "line": 159,
+              "col": 24,
+              "endCol": 26,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:167": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 167
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 167,
+              "col": 57,
+              "endCol": 59,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:168": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 168
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "width": {
+              "line": 168,
+              "col": 30,
+              "endCol": 32,
+              "raw": "28"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:171": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 171
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "paddingHorizontal": {
+              "line": 171,
+              "col": 40,
+              "endCol": 42,
+              "raw": "20"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:173": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 173
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "borderRadius": {
+              "line": 176,
+              "col": 26,
+              "endCol": 28,
+              "raw": "18"
+            },
+            "padding": {
+              "line": 177,
+              "col": 21,
+              "endCol": 23,
+              "raw": "20"
+            },
+            "marginBottom": {
+              "line": 178,
+              "col": 26,
+              "endCol": 28,
+              "raw": "24"
+            },
+            "borderCurve": {
+              "line": 179,
+              "col": 25,
+              "endCol": 37,
+              "raw": "'continuous'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:182": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 182
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 182,
+              "col": 59,
+              "endCol": 61,
+              "raw": "16"
+            },
+            "marginBottom": {
+              "line": 182,
+              "col": 97,
+              "endCol": 99,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:187": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 187
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 187,
+              "col": 40,
+              "endCol": 45,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 187,
+              "col": 59,
+              "endCol": 67,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 187,
+              "col": 85,
+              "endCol": 100,
+              "raw": "'space-between'"
+            },
+            "marginBottom": {
+              "line": 187,
+              "col": 116,
+              "endCol": 118,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:188": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 188
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 188,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 188,
+              "col": 61,
+              "endCol": 69,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 188,
+              "col": 76,
+              "endCol": 77,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:189": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 189
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "width": {
+              "line": 191,
+              "col": 25,
+              "endCol": 27,
+              "raw": "32"
+            },
+            "height": {
+              "line": 192,
+              "col": 26,
+              "endCol": 28,
+              "raw": "32"
+            },
+            "borderRadius": {
+              "line": 193,
+              "col": 32,
+              "endCol": 33,
+              "raw": "8"
+            },
+            "alignItems": {
+              "line": 195,
+              "col": 30,
+              "endCol": 38,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 196,
+              "col": 34,
+              "endCol": 42,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:199": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 199
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 199,
+              "col": 65,
+              "endCol": 67,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:201": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 201
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 201,
+              "col": 65,
+              "endCol": 67,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:205": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 205
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "alignItems": {
+              "line": 205,
+              "col": 39,
+              "endCol": 49,
+              "raw": "'flex-end'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:206": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 206
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 206,
+              "col": 74,
+              "endCol": 76,
+              "raw": "20"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:209": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 209
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 209,
+              "col": 65,
+              "endCol": 67,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:216": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 216
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 216,
+              "col": 39,
+              "endCol": 41,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:217": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 217
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 217,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "height": {
+              "line": 217,
+              "col": 57,
+              "endCol": 58,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 217,
+              "col": 74,
+              "endCol": 75,
+              "raw": "3"
+            },
+            "overflow": {
+              "line": 217,
+              "col": 87,
+              "endCol": 95,
+              "raw": "'hidden'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:218": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 218
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flex": {
+              "line": 218,
+              "col": 35,
+              "endCol": 39,
+              "raw": "18.5"
+            },
+            "backgroundColor": {
+              "line": 218,
+              "col": 58,
+              "endCol": 67,
+              "raw": "'#3B82F6'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:219": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 219
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flex": {
+              "line": 219,
+              "col": 35,
+              "endCol": 38,
+              "raw": "6.5"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:220": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 220
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flex": {
+              "line": 220,
+              "col": 35,
+              "endCol": 36,
+              "raw": "5"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:221": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 221
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flex": {
+              "line": 221,
+              "col": 35,
+              "endCol": 37,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:223": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 223
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 223,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "justifyContent": {
+              "line": 223,
+              "col": 65,
+              "endCol": 80,
+              "raw": "'space-between'"
+            },
+            "marginTop": {
+              "line": 223,
+              "col": 93,
+              "endCol": 94,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:224": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 224
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 224,
+              "col": 66,
+              "endCol": 68,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:225": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 225
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 225,
+              "col": 66,
+              "endCol": 68,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:226": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 226
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 226,
+              "col": 66,
+              "endCol": 68,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:227": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 227
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 227,
+              "col": 66,
+              "endCol": 68,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:232": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 232
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "height": {
+              "line": 232,
+              "col": 33,
+              "endCol": 34,
+              "raw": "1"
+            },
+            "marginBottom": {
+              "line": 232,
+              "col": 89,
+              "endCol": 91,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:235": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 235
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 235,
+              "col": 40,
+              "endCol": 45,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 235,
+              "col": 59,
+              "endCol": 67,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 235,
+              "col": 85,
+              "endCol": 100,
+              "raw": "'space-between'"
+            },
+            "marginBottom": {
+              "line": 235,
+              "col": 116,
+              "endCol": 118,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:236": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 236
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 236,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 236,
+              "col": 61,
+              "endCol": 69,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 236,
+              "col": 76,
+              "endCol": 77,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:237": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 237
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "width": {
+              "line": 239,
+              "col": 25,
+              "endCol": 27,
+              "raw": "32"
+            },
+            "height": {
+              "line": 240,
+              "col": 26,
+              "endCol": 28,
+              "raw": "32"
+            },
+            "borderRadius": {
+              "line": 241,
+              "col": 32,
+              "endCol": 33,
+              "raw": "8"
+            },
+            "alignItems": {
+              "line": 243,
+              "col": 30,
+              "endCol": 38,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 244,
+              "col": 34,
+              "endCol": 42,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:247": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 247
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 247,
+              "col": 41,
+              "endCol": 43,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:250": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 250
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 250,
+              "col": 67,
+              "endCol": 69,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:253": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 253
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 253,
+              "col": 68,
+              "endCol": 70,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:258": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 258
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 258,
+              "col": 72,
+              "endCol": 74,
+              "raw": "20"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:259": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 259
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 259,
+              "col": 92,
+              "endCol": 94,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:264": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 264
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 264,
+              "col": 40,
+              "endCol": 45,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 264,
+              "col": 59,
+              "endCol": 67,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 264,
+              "col": 85,
+              "endCol": 100,
+              "raw": "'space-between'"
+            },
+            "marginBottom": {
+              "line": 264,
+              "col": 116,
+              "endCol": 118,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:265": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 265
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 265,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 265,
+              "col": 61,
+              "endCol": 69,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 265,
+              "col": 76,
+              "endCol": 77,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:266": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 266
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "width": {
+              "line": 268,
+              "col": 25,
+              "endCol": 27,
+              "raw": "32"
+            },
+            "height": {
+              "line": 269,
+              "col": 26,
+              "endCol": 28,
+              "raw": "32"
+            },
+            "borderRadius": {
+              "line": 270,
+              "col": 32,
+              "endCol": 33,
+              "raw": "8"
+            },
+            "alignItems": {
+              "line": 272,
+              "col": 30,
+              "endCol": 38,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 273,
+              "col": 34,
+              "endCol": 42,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:276": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 276
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 276,
+              "col": 41,
+              "endCol": 43,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:279": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 279
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 279,
+              "col": 67,
+              "endCol": 69,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:282": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 282
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 282,
+              "col": 68,
+              "endCol": 70,
+              "raw": "11"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:287": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 287
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 287,
+              "col": 72,
+              "endCol": 74,
+              "raw": "20"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:288": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 288
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 288,
+              "col": 96,
+              "endCol": 98,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:293": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 293
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "height": {
+              "line": 293,
+              "col": 33,
+              "endCol": 34,
+              "raw": "1"
+            },
+            "marginBottom": {
+              "line": 293,
+              "col": 89,
+              "endCol": 91,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:296": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 296
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 296,
+              "col": 40,
+              "endCol": 45,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 296,
+              "col": 59,
+              "endCol": 67,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 296,
+              "col": 85,
+              "endCol": 100,
+              "raw": "'space-between'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:297": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 297
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 297,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 297,
+              "col": 61,
+              "endCol": 69,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 297,
+              "col": 76,
+              "endCol": 77,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:298": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 298
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "width": {
+              "line": 300,
+              "col": 25,
+              "endCol": 27,
+              "raw": "32"
+            },
+            "height": {
+              "line": 301,
+              "col": 26,
+              "endCol": 28,
+              "raw": "32"
+            },
+            "borderRadius": {
+              "line": 302,
+              "col": 32,
+              "endCol": 33,
+              "raw": "8"
+            },
+            "alignItems": {
+              "line": 304,
+              "col": 30,
+              "endCol": 38,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 305,
+              "col": 34,
+              "endCol": 42,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:308": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 308
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 308,
+              "col": 41,
+              "endCol": 43,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:310": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 310
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 310,
+              "col": 67,
+              "endCol": 69,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:314": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 314
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 314,
+              "col": 72,
+              "endCol": 74,
+              "raw": "22"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:315": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 315
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 315,
+              "col": 97,
+              "endCol": 99,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:320": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 320
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "borderRadius": {
+              "line": 323,
+              "col": 28,
+              "endCol": 30,
+              "raw": "10"
+            },
+            "padding": {
+              "line": 324,
+              "col": 23,
+              "endCol": 25,
+              "raw": "12"
+            },
+            "marginTop": {
+              "line": 325,
+              "col": 25,
+              "endCol": 27,
+              "raw": "14"
+            },
+            "borderCurve": {
+              "line": 326,
+              "col": 27,
+              "endCol": 39,
+              "raw": "'continuous'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:329": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 329
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 329,
+              "col": 64,
+              "endCol": 66,
+              "raw": "12"
+            },
+            "lineHeight": {
+              "line": 329,
+              "col": 109,
+              "endCol": 111,
+              "raw": "18"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:336": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 336
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 338,
+              "col": 31,
+              "endCol": 36,
+              "raw": "'row'"
+            },
+            "alignItems": {
+              "line": 339,
+              "col": 28,
+              "endCol": 36,
+              "raw": "'center'"
+            },
+            "gap": {
+              "line": 340,
+              "col": 21,
+              "endCol": 22,
+              "raw": "8"
+            },
+            "borderRadius": {
+              "line": 342,
+              "col": 30,
+              "endCol": 32,
+              "raw": "10"
+            },
+            "padding": {
+              "line": 343,
+              "col": 25,
+              "endCol": 27,
+              "raw": "12"
+            },
+            "marginTop": {
+              "line": 344,
+              "col": 27,
+              "endCol": 29,
+              "raw": "10"
+            },
+            "borderCurve": {
+              "line": 345,
+              "col": 29,
+              "endCol": 41,
+              "raw": "'continuous'"
+            },
+            "borderWidth": {
+              "line": 346,
+              "col": 29,
+              "endCol": 30,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:350": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 350
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 350,
+              "col": 39,
+              "endCol": 41,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:351": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 351
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 351,
+              "col": 65,
+              "endCol": 67,
+              "raw": "12"
+            },
+            "color": {
+              "line": 351,
+              "col": 76,
+              "endCol": 85,
+              "raw": "'#E91E63'"
+            },
+            "flex": {
+              "line": 351,
+              "col": 93,
+              "endCol": 94,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:359": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 359
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 359,
+              "col": 37,
+              "endCol": 39,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:360": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 360
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 360,
+              "col": 59,
+              "endCol": 61,
+              "raw": "16"
+            },
+            "marginBottom": {
+              "line": 360,
+              "col": 97,
+              "endCol": 99,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:365": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 365
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 365,
+              "col": 39,
+              "endCol": 41,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:366": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 366
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 366,
+              "col": 65,
+              "endCol": 67,
+              "raw": "14"
+            },
+            "marginBottom": {
+              "line": 366,
+              "col": 112,
+              "endCol": 113,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:369": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 369
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:370": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 370
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:378": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 378
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:383": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 383
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 383,
+              "col": 39,
+              "endCol": 41,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:384": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 384
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 384,
+              "col": 65,
+              "endCol": 67,
+              "raw": "14"
+            },
+            "marginBottom": {
+              "line": 384,
+              "col": 112,
+              "endCol": 113,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:387": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 387
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 387,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 387,
+              "col": 54,
+              "endCol": 56,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:388": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 388
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:405": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 405
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 405,
+              "col": 41,
+              "endCol": 43,
+              "raw": "18"
+            },
+            "marginBottom": {
+              "line": 405,
+              "col": 59,
+              "endCol": 60,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:406": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 406
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 409,
+              "col": 30,
+              "endCol": 32,
+              "raw": "15"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:416": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 416
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:430": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 430
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 430,
+              "col": 41,
+              "endCol": 43,
+              "raw": "18"
+            },
+            "marginBottom": {
+              "line": 430,
+              "col": 59,
+              "endCol": 60,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:431": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 431
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 434,
+              "col": 30,
+              "endCol": 32,
+              "raw": "15"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:445": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 445
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 445,
+              "col": 39,
+              "endCol": 41,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:446": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 446
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 446,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "justifyContent": {
+              "line": 446,
+              "col": 65,
+              "endCol": 80,
+              "raw": "'space-between'"
+            },
+            "alignItems": {
+              "line": 446,
+              "col": 94,
+              "endCol": 102,
+              "raw": "'center'"
+            },
+            "marginBottom": {
+              "line": 446,
+              "col": 118,
+              "endCol": 119,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:447": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 447
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 447,
+              "col": 67,
+              "endCol": 69,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:450": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 450
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 450,
+              "col": 44,
+              "endCol": 49,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 450,
+              "col": 56,
+              "endCol": 57,
+              "raw": "0"
+            },
+            "borderRadius": {
+              "line": 450,
+              "col": 106,
+              "endCol": 107,
+              "raw": "8"
+            },
+            "overflow": {
+              "line": 450,
+              "col": 119,
+              "endCol": 127,
+              "raw": "'hidden'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:451": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 451
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "paddingHorizontal": {
+              "line": 454,
+              "col": 39,
+              "endCol": 41,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 455,
+              "col": 37,
+              "endCol": 38,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 457,
+              "col": 34,
+              "endCol": 35,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:460": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 460
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 460,
+              "col": 69,
+              "endCol": 71,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:462": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 462
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "paddingHorizontal": {
+              "line": 465,
+              "col": 39,
+              "endCol": 41,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 466,
+              "col": 37,
+              "endCol": 38,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 468,
+              "col": 34,
+              "endCol": 35,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:471": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 471
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 471,
+              "col": 69,
+              "endCol": 71,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:476": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 476
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:477": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 477
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:485": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 485
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:488": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 488
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 488,
+              "col": 44,
+              "endCol": 49,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 488,
+              "col": 56,
+              "endCol": 58,
+              "raw": "10"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:489": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 489
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        },
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flex": {
+              "line": 489,
+              "col": 54,
+              "endCol": 55,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:490": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 490
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:498": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 498
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:500": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 500
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        },
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flex": {
+              "line": 500,
+              "col": 54,
+              "endCol": 55,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:501": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 501
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:509": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 509
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:517": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 517
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 517,
+              "col": 37,
+              "endCol": 39,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:518": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 518
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 518,
+              "col": 59,
+              "endCol": 61,
+              "raw": "16"
+            },
+            "marginBottom": {
+              "line": 518,
+              "col": 97,
+              "endCol": 99,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:523": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 523
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 523,
+              "col": 39,
+              "endCol": 41,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:524": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 524
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 524,
+              "col": 42,
+              "endCol": 47,
+              "raw": "'row'"
+            },
+            "justifyContent": {
+              "line": 524,
+              "col": 65,
+              "endCol": 80,
+              "raw": "'space-between'"
+            },
+            "alignItems": {
+              "line": 524,
+              "col": 94,
+              "endCol": 102,
+              "raw": "'center'"
+            },
+            "marginBottom": {
+              "line": 524,
+              "col": 118,
+              "endCol": 119,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:525": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 525
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 525,
+              "col": 67,
+              "endCol": 69,
+              "raw": "14"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:528": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 528
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flexDirection": {
+              "line": 528,
+              "col": 44,
+              "endCol": 49,
+              "raw": "'row'"
+            },
+            "gap": {
+              "line": 528,
+              "col": 56,
+              "endCol": 57,
+              "raw": "0"
+            },
+            "borderRadius": {
+              "line": 528,
+              "col": 106,
+              "endCol": 107,
+              "raw": "8"
+            },
+            "overflow": {
+              "line": 528,
+              "col": 119,
+              "endCol": 127,
+              "raw": "'hidden'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:529": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 529
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "paddingHorizontal": {
+              "line": 532,
+              "col": 39,
+              "endCol": 41,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 533,
+              "col": 37,
+              "endCol": 38,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 535,
+              "col": 34,
+              "endCol": 35,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:538": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 538
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 538,
+              "col": 69,
+              "endCol": 71,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:540": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 540
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "paddingHorizontal": {
+              "line": 543,
+              "col": 39,
+              "endCol": 41,
+              "raw": "12"
+            },
+            "paddingVertical": {
+              "line": 544,
+              "col": 37,
+              "endCol": 38,
+              "raw": "6"
+            },
+            "borderRadius": {
+              "line": 546,
+              "col": 34,
+              "endCol": 35,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:549": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 549
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 549,
+              "col": 69,
+              "endCol": 71,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:553": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 553
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:554": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 554
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:562": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 562
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:567": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 567
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 567,
+              "col": 39,
+              "endCol": 41,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:568": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 568
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 568,
+              "col": 65,
+              "endCol": 67,
+              "raw": "14"
+            },
+            "marginBottom": {
+              "line": 568,
+              "col": 112,
+              "endCol": 113,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:571": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 571
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:572": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 572
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:580": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 580
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:586": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 586
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 586,
+              "col": 65,
+              "endCol": 67,
+              "raw": "14"
+            },
+            "marginBottom": {
+              "line": 586,
+              "col": 112,
+              "endCol": 113,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:589": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 589
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:590": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 590
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:598": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 598
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:600": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 600
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 600,
+              "col": 64,
+              "endCol": 66,
+              "raw": "11"
+            },
+            "marginTop": {
+              "line": 600,
+              "col": 104,
+              "endCol": 105,
+              "raw": "6"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:607": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 607
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 607,
+              "col": 37,
+              "endCol": 39,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:608": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 608
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 608,
+              "col": 59,
+              "endCol": 61,
+              "raw": "16"
+            },
+            "marginBottom": {
+              "line": 608,
+              "col": 97,
+              "endCol": 99,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:612": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 612
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "gap": {
+              "line": 612,
+              "col": 30,
+              "endCol": 31,
+              "raw": "8"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:614": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 614
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:627": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 627
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 630,
+              "col": 30,
+              "endCol": 32,
+              "raw": "15"
+            },
+            "marginBottom": {
+              "line": 632,
+              "col": 34,
+              "endCol": 35,
+              "raw": "2"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:637": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 637
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 637,
+              "col": 68,
+              "endCol": 70,
+              "raw": "12"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:647": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 647
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "marginBottom": {
+              "line": 647,
+              "col": 39,
+              "endCol": 41,
+              "raw": "24"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:648": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 648
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 648,
+              "col": 61,
+              "endCol": 63,
+              "raw": "16"
+            },
+            "marginBottom": {
+              "line": 648,
+              "col": 99,
+              "endCol": 101,
+              "raw": "16"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:651": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 651
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:666": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 666
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "width": {
+              "line": 668,
+              "col": 25,
+              "endCol": 27,
+              "raw": "40"
+            },
+            "height": {
+              "line": 669,
+              "col": 26,
+              "endCol": 28,
+              "raw": "40"
+            },
+            "borderRadius": {
+              "line": 670,
+              "col": 32,
+              "endCol": 34,
+              "raw": "20"
+            },
+            "alignItems": {
+              "line": 672,
+              "col": 30,
+              "endCol": 38,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 673,
+              "col": 34,
+              "endCol": 42,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:676": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 676
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 676,
+              "col": 41,
+              "endCol": 43,
+              "raw": "20"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:678": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 678
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "flex": {
+              "line": 678,
+              "col": 35,
+              "endCol": 36,
+              "raw": "1"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:679": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 679
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 682,
+              "col": 30,
+              "endCol": 32,
+              "raw": "16"
+            },
+            "marginBottom": {
+              "line": 684,
+              "col": 34,
+              "endCol": 35,
+              "raw": "4"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:689": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 689
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 689,
+              "col": 68,
+              "endCol": 70,
+              "raw": "13"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:693": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 693
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "width": {
+              "line": 695,
+              "col": 25,
+              "endCol": 27,
+              "raw": "24"
+            },
+            "height": {
+              "line": 696,
+              "col": 26,
+              "endCol": 28,
+              "raw": "24"
+            },
+            "borderRadius": {
+              "line": 697,
+              "col": 32,
+              "endCol": 34,
+              "raw": "12"
+            },
+            "borderWidth": {
+              "line": 698,
+              "col": 31,
+              "endCol": 32,
+              "raw": "2"
+            },
+            "alignItems": {
+              "line": 701,
+              "col": 30,
+              "endCol": 38,
+              "raw": "'center'"
+            },
+            "justifyContent": {
+              "line": 702,
+              "col": 34,
+              "endCol": 42,
+              "raw": "'center'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:706": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 706
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "color": {
+              "line": 706,
+              "col": 40,
+              "endCol": 46,
+              "raw": "'#fff'"
+            },
+            "fontSize": {
+              "line": 706,
+              "col": 58,
+              "endCol": 60,
+              "raw": "14"
+            },
+            "fontWeight": {
+              "line": 706,
+              "col": 74,
+              "endCol": 79,
+              "raw": "'700'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:714": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 714
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:726": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 726
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 726,
+              "col": 59,
+              "endCol": 61,
+              "raw": "17"
+            },
+            "color": {
+              "line": 726,
+              "col": 70,
+              "endCol": 76,
+              "raw": "'#fff'"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:730": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 730
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:742": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 742
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 742,
+              "col": 63,
+              "endCol": 65,
+              "raw": "15"
+            }
+          }
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:748": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 748
+      },
+      "styles": [
+        {
+          "origin": "dynamic",
+          "resolvable": false
+        }
+      ]
+    },
+    "SettingsScreen@app/settings.tsx:761": {
+      "element": {
+        "file": "app/settings.tsx",
+        "line": 761
+      },
+      "styles": [
+        {
+          "origin": "inline",
+          "file": "app/settings.tsx",
+          "properties": {
+            "fontSize": {
+              "line": 761,
+              "col": 63,
+              "endCol": 65,
+              "raw": "15"
             }
           }
         }
