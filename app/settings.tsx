@@ -3,6 +3,7 @@ import { View, Text, ScrollView, Pressable, TextInput, Alert } from 'react-nativ
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import Svg, { Path } from 'react-native-svg';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
 import { useAppStore } from '@/store/useAppStore';
@@ -53,6 +54,10 @@ export default function SettingsScreen() {
     userProfile.activityLevel
   );
   const [isNursing, setIsNursing] = useState(userProfile.isNursing || false);
+  const [waterGoal, setWaterGoal] = useState((preferences.dailyWaterGoalMl || 2000).toString());
+  const [proteinGoal, setProteinGoal] = useState((preferences.proteinGoalG || 0).toString());
+  const [carbsGoal, setCarbsGoal] = useState((preferences.carbsGoalG || 0).toString());
+  const [fatGoal, setFatGoal] = useState((preferences.fatGoalG || 0).toString());
 
   const handleSave = () => {
     // Validate
@@ -115,6 +120,10 @@ export default function SettingsScreen() {
       dailyCalorieGoal: newGoal,
       tdee,
       deficit: deficitVal,
+      dailyWaterGoalMl: parseInt(waterGoal) || 2000,
+      proteinGoalG: parseInt(proteinGoal) || 0,
+      carbsGoalG: parseInt(carbsGoal) || 0,
+      fatGoalG: parseInt(fatGoal) || 0,
     });
 
     Alert.alert('Saved', 'Your settings have been updated.');
@@ -639,6 +648,91 @@ export default function SettingsScreen() {
                 </Text>
               </Pressable>
             ))}
+          </View>
+        </View>
+
+        {/* Section: Water Goal */}
+        <View style={{ marginBottom: 24 }}>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: Colors.text, marginBottom: 16 }}>
+            Water Intake Goal
+          </Text>
+          <View style={inputContainer}>
+            <Ionicons name="water" size={18} color="#38BDF8" style={{ marginRight: 10 }} />
+            <TextInput
+              value={waterGoal}
+              onChangeText={setWaterGoal}
+              keyboardType="number-pad"
+              placeholder="2000"
+              placeholderTextColor={Colors.textMuted}
+              style={inputStyle}
+            />
+            <Text style={unitLabel}>ml/day</Text>
+          </View>
+          <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted, marginTop: 6 }}>
+            Recommended: 2000 ml (8 glasses) per day
+          </Text>
+        </View>
+
+        {/* Section: Macro Goals */}
+        <View style={{ marginBottom: 24 }}>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 16, color: Colors.text, marginBottom: 6 }}>
+            Macro Goals
+          </Text>
+          <Text style={{ fontFamily: Fonts.regular, fontSize: 12, color: Colors.textMuted, marginBottom: 16 }}>
+            Set to 0 for auto-calculation (30% protein, 40% carbs, 30% fat)
+          </Text>
+
+          <View style={{ gap: 12 }}>
+            <View>
+              <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: '#3B82F6', marginBottom: 6 }}>
+                Protein
+              </Text>
+              <View style={inputContainer}>
+                <TextInput
+                  value={proteinGoal}
+                  onChangeText={setProteinGoal}
+                  keyboardType="number-pad"
+                  placeholder="0 = auto"
+                  placeholderTextColor={Colors.textMuted}
+                  style={inputStyle}
+                />
+                <Text style={unitLabel}>g/day</Text>
+              </View>
+            </View>
+
+            <View>
+              <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: '#F59E0B', marginBottom: 6 }}>
+                Carbohydrates
+              </Text>
+              <View style={inputContainer}>
+                <TextInput
+                  value={carbsGoal}
+                  onChangeText={setCarbsGoal}
+                  keyboardType="number-pad"
+                  placeholder="0 = auto"
+                  placeholderTextColor={Colors.textMuted}
+                  style={inputStyle}
+                />
+                <Text style={unitLabel}>g/day</Text>
+              </View>
+            </View>
+
+            <View>
+              <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: '#EF4444', marginBottom: 6 }}>
+                Fat
+              </Text>
+              <View style={inputContainer}>
+                <TextInput
+                  value={fatGoal}
+                  onChangeText={setFatGoal}
+                  keyboardType="number-pad"
+                  placeholder="0 = auto"
+                  placeholderTextColor={Colors.textMuted}
+                  style={inputStyle}
+                />
+                <Text style={unitLabel}>g/day</Text>
+              </View>
+            </View>
           </View>
         </View>
 

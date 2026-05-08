@@ -1,13 +1,14 @@
 import { create } from 'zustand';
 import { persist, createJSONStorage } from 'zustand/middleware';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { Preferences, MealEntry, WeightEntry, ChatMessage, UserProfile } from './types';
+import type { Preferences, MealEntry, WeightEntry, WaterEntry, ChatMessage, UserProfile } from './types';
 
 interface AppState {
   preferences: Preferences;
   userProfile: UserProfile;
   meals: MealEntry[];
   weights: WeightEntry[];
+  waterEntries: WaterEntry[];
   chatMessages: ChatMessage[];
 
   // Profile actions
@@ -25,6 +26,10 @@ interface AppState {
   // Weight actions
   addWeight: (entry: WeightEntry) => void;
   deleteWeight: (id: string) => void;
+
+  // Water actions
+  addWater: (entry: WaterEntry) => void;
+  deleteWater: (id: string) => void;
 
   // Chat actions
   addChatMessage: (message: ChatMessage) => void;
@@ -47,6 +52,10 @@ const defaultUserProfile: UserProfile = {
 
 const defaultPreferences: Preferences = {
   dailyCalorieGoal: 1800,
+  dailyWaterGoalMl: 2000,
+  proteinGoalG: 0,
+  carbsGoalG: 0,
+  fatGoalG: 0,
   startingWeight: 80,
   goalWeight: 70,
   unit: 'kg',
@@ -104,6 +113,7 @@ export const useAppStore = create<AppState>()(
       userProfile: defaultUserProfile,
       meals: [],
       weights: [],
+      waterEntries: [],
       chatMessages: [],
 
       completeOnboarding: (profile) => {
@@ -184,6 +194,16 @@ export const useAppStore = create<AppState>()(
           weights: state.weights.filter((w) => w.id !== id),
         })),
 
+      addWater: (entry) =>
+        set((state) => ({
+          waterEntries: [entry, ...state.waterEntries],
+        })),
+
+      deleteWater: (id) =>
+        set((state) => ({
+          waterEntries: state.waterEntries.filter((w) => w.id !== id),
+        })),
+
       addChatMessage: (message) =>
         set((state) => ({
           chatMessages: [...state.chatMessages, message],
@@ -208,6 +228,26 @@ export const useTodaysMeals = () => {
 export const useTodaysCalories = () => {
   const meals = useTodaysMeals();
   return meals.reduce((sum, m) => sum + m.calories, 0);
+};
+
+export const useTodaysWater = () => {
+  const waterEntries = useAppStore((s) => s.waterEntries);
+  const today = new Date().toISOString().split('T')[0];
+  return waterEntries
+    .filter((w) => w.date === today)
+    .reduce((sum, w) => sum + w.amount, 0);
+};
+
+export const useTodaysMacros = () => {
+  const meals = useTodaysMeals();
+  return meals.reduce(
+    (acc, m) => ({
+      protein: acc.protein + m.protein,
+      carbs: acc.carbs + m.carbs,
+      fat: acc.fat + m.fat,
+    }),
+    { protein: 0, carbs: 0, fat: 0 }
+  );
 };
 
 export const useStreak = () => {

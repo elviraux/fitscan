@@ -3,9 +3,10 @@ import { View, Text, ScrollView, Pressable, TextInput } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import Svg, { Path, Circle } from 'react-native-svg';
+import Ionicons from '@expo/vector-icons/Ionicons';
 import { Colors } from '@/constants/Colors';
 import { Fonts } from '@/constants/Typography';
-import { useAppStore, useTodaysMeals, useTodaysCalories, useStreak } from '@/store/useAppStore';
+import { useAppStore, useTodaysMeals, useTodaysCalories, useTodaysWater, useTodaysMacros, useStreak } from '@/store/useAppStore';
 import { CalorieRing } from '@/components/calorie-ring';
 import { DeficitBar } from '@/components/deficit-bar';
 import { MealCard } from '@/components/meal-card';
@@ -25,8 +26,11 @@ export default function HomeScreen() {
   const router = useRouter();
   const preferences = useAppStore((s) => s.preferences);
   const userProfile = useAppStore((s) => s.userProfile);
+  const addWater = useAppStore((s) => s.addWater);
   const todaysMeals = useTodaysMeals();
   const todaysCalories = useTodaysCalories();
+  const todaysWater = useTodaysWater();
+  const todaysMacros = useTodaysMacros();
   const streak = useStreak();
   const addWeight = useAppStore((s) => s.addWeight);
   const weights = useAppStore((s) => s.weights);
@@ -46,7 +50,32 @@ export default function HomeScreen() {
     setWeightInput('');
   };
 
+  const handleAddWater = (amountMl: number) => {
+    addWater({
+      id: Date.now().toString(),
+      date: new Date().toISOString().split('T')[0],
+      amount: amountMl,
+      timestamp: new Date().toISOString(),
+    });
+  };
+
   const latestWeight = weights.length > 0 ? weights[0].weight : null;
+
+  // Calculate macro goals (auto-calculate if 0)
+  const proteinGoal = preferences.proteinGoalG > 0
+    ? preferences.proteinGoalG
+    : Math.round((preferences.dailyCalorieGoal * 0.3) / 4); // 30% protein, 4cal/g
+  const carbsGoal = preferences.carbsGoalG > 0
+    ? preferences.carbsGoalG
+    : Math.round((preferences.dailyCalorieGoal * 0.4) / 4); // 40% carbs, 4cal/g
+  const fatGoal = preferences.fatGoalG > 0
+    ? preferences.fatGoalG
+    : Math.round((preferences.dailyCalorieGoal * 0.3) / 9); // 30% fat, 9cal/g
+
+  const waterGoal = preferences.dailyWaterGoalMl || 2000;
+  const waterGlasses = Math.round(todaysWater / 250);
+  const waterGoalGlasses = Math.round(waterGoal / 250);
+  const waterProgress = Math.min(todaysWater / waterGoal, 1);
 
   return (
     <ScrollView
@@ -121,6 +150,189 @@ export default function HomeScreen() {
         <CalorieRing consumed={todaysCalories} goal={preferences.dailyCalorieGoal} />
         <View style={{ width: '100%', marginTop: 20 }}>
           <DeficitBar consumed={todaysCalories} goal={preferences.dailyCalorieGoal} />
+        </View>
+      </View>
+
+      {/* Macros Summary Card */}
+      <View
+        style={{
+          backgroundColor: Colors.surface,
+          borderRadius: 16,
+          padding: 16,
+          marginBottom: 16,
+          borderCurve: 'continuous',
+        }}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+          <Text style={{ fontFamily: Fonts.bold, fontSize: 15, color: Colors.text }}>
+            Macros
+          </Text>
+          <Text style={{ fontFamily: Fonts.regular, fontSize: 12, color: Colors.textMuted }}>
+            {todaysMacros.protein + todaysMacros.carbs + todaysMacros.fat}g total
+          </Text>
+        </View>
+
+        {/* Macro progress bars */}
+        <View style={{ gap: 12 }}>
+          <MacroRow
+            label="Protein"
+            current={todaysMacros.protein}
+            goal={proteinGoal}
+            color="#3B82F6"
+          />
+          <MacroRow
+            label="Carbs"
+            current={todaysMacros.carbs}
+            goal={carbsGoal}
+            color="#F59E0B"
+          />
+          <MacroRow
+            label="Fat"
+            current={todaysMacros.fat}
+            goal={fatGoal}
+            color="#EF4444"
+          />
+        </View>
+
+        {/* Stacked bar visualization */}
+        <View style={{ marginTop: 14 }}>
+          <View style={{ flexDirection: 'row', height: 8, borderRadius: 4, overflow: 'hidden', backgroundColor: Colors.surfaceLight }}>
+            {(todaysMacros.protein + todaysMacros.carbs + todaysMacros.fat) > 0 ? (
+              <>
+                <View style={{ flex: todaysMacros.protein || 0.01, backgroundColor: '#3B82F6' }} />
+                <View style={{ flex: todaysMacros.carbs || 0.01, backgroundColor: '#F59E0B' }} />
+                <View style={{ flex: todaysMacros.fat || 0.01, backgroundColor: '#EF4444' }} />
+              </>
+            ) : (
+              <View style={{ flex: 1, backgroundColor: Colors.surfaceLight }} />
+            )}
+          </View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 }}>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#3B82F6' }} />
+              <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>Protein</Text>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#F59E0B' }} />
+              <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>Carbs</Text>
+            </View>
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
+              <View style={{ width: 8, height: 8, borderRadius: 4, backgroundColor: '#EF4444' }} />
+              <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>Fat</Text>
+            </View>
+          </View>
+        </View>
+      </View>
+
+      {/* Water Intake Card */}
+      <View
+        style={{
+          backgroundColor: Colors.surface,
+          borderRadius: 16,
+          padding: 16,
+          marginBottom: 16,
+          borderCurve: 'continuous',
+        }}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+            <Ionicons name="water" size={18} color="#38BDF8" />
+            <Text style={{ fontFamily: Fonts.bold, fontSize: 15, color: Colors.text }}>
+              Water
+            </Text>
+          </View>
+          <Text style={{ fontFamily: Fonts.semiBold, fontSize: 14, color: '#38BDF8', fontVariant: ['tabular-nums'] }}>
+            {waterGlasses} / {waterGoalGlasses} glasses
+          </Text>
+        </View>
+
+        {/* Water progress bar */}
+        <View style={{ marginBottom: 14 }}>
+          <View style={{ height: 12, borderRadius: 6, backgroundColor: Colors.surfaceLight, overflow: 'hidden' }}>
+            <View
+              style={{
+                height: '100%',
+                width: `${waterProgress * 100}%`,
+                backgroundColor: '#38BDF8',
+                borderRadius: 6,
+              }}
+            />
+          </View>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 }}>
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted }}>
+              {todaysWater} ml
+            </Text>
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 11, color: Colors.textMuted }}>
+              {waterGoal} ml
+            </Text>
+          </View>
+        </View>
+
+        {/* Quick-add buttons */}
+        <View style={{ flexDirection: 'row', gap: 8 }}>
+          <Pressable
+            onPress={() => handleAddWater(250)}
+            style={({ pressed }) => ({
+              flex: 1,
+              backgroundColor: '#38BDF8' + '18',
+              borderRadius: 10,
+              paddingVertical: 10,
+              alignItems: 'center',
+              borderCurve: 'continuous',
+              opacity: pressed ? 0.7 : 1,
+              borderWidth: 1,
+              borderColor: '#38BDF8' + '30',
+            })}
+          >
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: '#38BDF8' }}>
+              +1 Glass
+            </Text>
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>
+              250 ml
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => handleAddWater(500)}
+            style={({ pressed }) => ({
+              flex: 1,
+              backgroundColor: '#38BDF8' + '18',
+              borderRadius: 10,
+              paddingVertical: 10,
+              alignItems: 'center',
+              borderCurve: 'continuous',
+              opacity: pressed ? 0.7 : 1,
+              borderWidth: 1,
+              borderColor: '#38BDF8' + '30',
+            })}
+          >
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: '#38BDF8' }}>
+              +500 ml
+            </Text>
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>
+              Bottle
+            </Text>
+          </Pressable>
+          <Pressable
+            onPress={() => handleAddWater(750)}
+            style={({ pressed }) => ({
+              flex: 1,
+              backgroundColor: '#38BDF8' + '18',
+              borderRadius: 10,
+              paddingVertical: 10,
+              alignItems: 'center',
+              borderCurve: 'continuous',
+              opacity: pressed ? 0.7 : 1,
+              borderWidth: 1,
+              borderColor: '#38BDF8' + '30',
+            })}
+          >
+            <Text style={{ fontFamily: Fonts.semiBold, fontSize: 13, color: '#38BDF8' }}>
+              +750 ml
+            </Text>
+            <Text style={{ fontFamily: Fonts.regular, fontSize: 10, color: Colors.textMuted }}>
+              Large
+            </Text>
+          </Pressable>
         </View>
       </View>
 
@@ -354,5 +566,24 @@ export default function HomeScreen() {
         </Pressable>
       </View>
     </ScrollView>
+  );
+}
+
+// Macro progress row component
+function MacroRow({ label, current, goal, color }: { label: string; current: number; goal: number; color: string }) {
+  const progress = goal > 0 ? Math.min(current / goal, 1) : 0;
+
+  return (
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <Text style={{ fontFamily: Fonts.medium, fontSize: 13, color: Colors.textSecondary, width: 56 }}>
+        {label}
+      </Text>
+      <View style={{ flex: 1, height: 6, borderRadius: 3, backgroundColor: Colors.surfaceLight, overflow: 'hidden' }}>
+        <View style={{ height: '100%', width: `${progress * 100}%`, backgroundColor: color, borderRadius: 3 }} />
+      </View>
+      <Text style={{ fontFamily: Fonts.semiBold, fontSize: 12, color: Colors.text, fontVariant: ['tabular-nums'], width: 70, textAlign: 'right' }}>
+        {current}g / {goal}g
+      </Text>
+    </View>
   );
 }

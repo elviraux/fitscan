@@ -72,6 +72,9 @@ For each food item, provide:
 - "calories": Your best estimate of calories (integer). Use standard portion sizes unless specified.
 - "mealType": One of "breakfast", "lunch", "dinner", "snack" - infer from context, time mentions, or food type
 - "portion": The portion described (e.g., "1 bowl", "large plate") or null if not specified
+- "protein": Estimated protein in grams (integer)
+- "carbs": Estimated carbs in grams (integer)
+- "fat": Estimated fat in grams (integer)
 
 IMPORTANT calorie estimation rules:
 - Use average restaurant/home portion sizes unless specified
@@ -79,7 +82,7 @@ IMPORTANT calorie estimation rules:
 - Common references: slice of bread ~80cal, chicken breast ~165cal, bowl of pasta ~400cal, salad ~150-300cal, oatmeal ~300cal, sandwich ~400-600cal
 
 Respond ONLY with valid JSON in this exact format (no markdown, no code blocks, no extra text):
-{"meals": [{"foodName": "...", "calories": 123, "mealType": "...", "portion": "..."}]}
+{"meals": [{"foodName": "...", "calories": 123, "mealType": "...", "portion": "...", "protein": 25, "carbs": 40, "fat": 12}]}
 
 User's message: "${userMessage}"`;
 }
@@ -110,6 +113,9 @@ export function parseMealResponse(response: string): ParsedMealItem[] | null {
         ? (String(item.mealType) as ParsedMealItem['mealType'])
         : 'snack',
       portion: item.portion ? String(item.portion) : undefined,
+      protein: Math.round(Number(item.protein) || 0),
+      carbs: Math.round(Number(item.carbs) || 0),
+      fat: Math.round(Number(item.fat) || 0),
     })).filter((item: ParsedMealItem) => item.foodName && item.calories > 0);
   } catch {
     return null;

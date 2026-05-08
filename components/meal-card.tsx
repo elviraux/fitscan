@@ -18,6 +18,7 @@ export function MealCard({ meal, onPress, onDelete, showTime }: MealCardProps) {
   const time = showTime
     ? new Date(meal.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
     : null;
+  const hasMacros = meal.protein > 0 || meal.carbs > 0 || meal.fat > 0;
 
   return (
     <Pressable
@@ -69,6 +70,19 @@ export function MealCard({ meal, onPress, onDelete, showTime }: MealCardProps) {
           {meal.calories} kcal, {mealTypeLabel}
           {time ? ` • ${time}` : ''}
         </Text>
+        {hasMacros && (
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 3 }}>
+            <Text style={{ fontFamily: Fonts.medium, fontSize: 11, color: '#3B82F6' }}>
+              P: {meal.protein}g
+            </Text>
+            <Text style={{ fontFamily: Fonts.medium, fontSize: 11, color: '#F59E0B' }}>
+              C: {meal.carbs}g
+            </Text>
+            <Text style={{ fontFamily: Fonts.medium, fontSize: 11, color: '#EF4444' }}>
+              F: {meal.fat}g
+            </Text>
+          </View>
+        )}
       </View>
       {onDelete ? (
         <Pressable

@@ -51,6 +51,10 @@ export default function LogFoodScreen() {
   const [analyzed, setAnalyzed] = useState(false);
   const [aiEstimated, setAiEstimated] = useState(false);
   const [isEstimating, setIsEstimating] = useState(false);
+  const [protein, setProtein] = useState('');
+  const [carbs, setCarbs] = useState('');
+  const [fat, setFat] = useState('');
+  const userEditedMacrosRef = useRef(false);
 
   // Voice recording states
   const [isRecording, setIsRecording] = useState(false);
@@ -103,17 +107,28 @@ export default function LogFoodScreen() {
 
     try {
       const portionInfo = portion.trim() ? `, portion: ${portion.trim()}` : ', standard serving size';
-      const prompt = `Estimate the calories for this food: "${food.trim()}"${portionInfo}. Respond with ONLY a single number representing the estimated calories (kcal). No text, no units, just the number. For example: 350`;
+      const prompt = `Estimate the nutrition for this food: "${food.trim()}"${portionInfo}. Respond in this EXACT format (numbers only, no text):\nCALORIES: [number]\nPROTEIN: [grams]\nCARBS: [grams]\nFAT: [grams]\n\nFor example:\nCALORIES: 350\nPROTEIN: 25\nCARBS: 40\nFAT: 12`;
 
       const response = await generateText(prompt);
 
       if (response) {
-        const cleaned = response.trim().replace(/[^0-9]/g, '');
-        const cal = parseInt(cleaned);
-        if (cal > 0 && cal < 10000 && !userEditedCaloriesRef.current) {
-          setCalories(cal.toString());
-          setBaseCalories(cal);
-          setAiEstimated(true);
+        const calMatch = response.match(/CALORIES:\s*(\d+)/i);
+        const proteinMatch = response.match(/PROTEIN:\s*(\d+)/i);
+        const carbsMatch = response.match(/CARBS:\s*(\d+)/i);
+        const fatMatch = response.match(/FAT:\s*(\d+)/i);
+
+        if (calMatch) {
+          const cal = parseInt(calMatch[1]);
+          if (cal > 0 && cal < 10000 && !userEditedCaloriesRef.current) {
+            setCalories(cal.toString());
+            setBaseCalories(cal);
+            setAiEstimated(true);
+          }
+        }
+        if (!userEditedMacrosRef.current) {
+          if (proteinMatch) setProtein(proteinMatch[1]);
+          if (carbsMatch) setCarbs(carbsMatch[1]);
+          if (fatMatch) setFat(fatMatch[1]);
         }
       }
     } catch (error) {
@@ -208,12 +223,15 @@ export default function LogFoodScreen() {
       const response = await analyzeImage({
         imageUrl: imageUri,
         prompt:
-          'Identify this food and estimate its calorie count for a standard single serving. Respond in this exact format: FOOD_NAME: [name of the food]\nCALORIES: [estimated calories as a number]\nSERVING: [standard serving size e.g. "100g" or "1 plate"]. Be concise with the food name (max 5 words).',
+          'Identify this food and estimate its nutrition for a standard single serving. Respond in this exact format:\nFOOD_NAME: [name of the food]\nCALORIES: [estimated calories as a number]\nPROTEIN: [grams as a number]\nCARBS: [grams as a number]\nFAT: [grams as a number]\nSERVING: [standard serving size e.g. "100g" or "1 plate"]\nBe concise with the food name (max 5 words).',
       });
 
       if (response) {
         const nameMatch = response.match(/FOOD_NAME:\s*(.+)/i);
         const calMatch = response.match(/CALORIES:\s*(\d+)/i);
+        const proteinMatch = response.match(/PROTEIN:\s*(\d+)/i);
+        const carbsMatch = response.match(/CARBS:\s*(\d+)/i);
+        const fatMatch = response.match(/FAT:\s*(\d+)/i);
 
         if (nameMatch) setFoodName(nameMatch[1].trim());
         if (calMatch) {
@@ -221,6 +239,9 @@ export default function LogFoodScreen() {
           setBaseCalories(cal);
           setCalories(cal.toString());
         }
+        if (proteinMatch) setProtein(proteinMatch[1]);
+        if (carbsMatch) setCarbs(carbsMatch[1]);
+        if (fatMatch) setFat(fatMatch[1]);
         setAnalyzed(true);
       }
     } catch (error) {
@@ -314,8 +335,11 @@ FOOD_NAME: [clean food name, max 5 words]
 PORTION: [portion size if mentioned, or "standard serving" if not]
 MEAL_TYPE: [one of: breakfast, lunch, dinner, snack - infer from context or food type]
 CALORIES: [estimated calories as a number]
+PROTEIN: [grams as a number]
+CARBS: [grams as a number]
+FAT: [grams as a number]
 
-Be realistic with calorie estimates. Use standard portion sizes unless the user specified one.`;
+Be realistic with calorie and macro estimates. Use standard portion sizes unless the user specified one.`;
 
       const response = await generateText(prompt);
 
@@ -324,6 +348,9 @@ Be realistic with calorie estimates. Use standard portion sizes unless the user 
         const portionMatch = response.match(/PORTION:\s*(.+)/i);
         const mealTypeMatch = response.match(/MEAL_TYPE:\s*(.+)/i);
         const calMatch = response.match(/CALORIES:\s*(\d+)/i);
+        const proteinMatch = response.match(/PROTEIN:\s*(\d+)/i);
+        const carbsMatch = response.match(/CARBS:\s*(\d+)/i);
+        const fatMatch = response.match(/FAT:\s*(\d+)/i);
 
         if (nameMatch) {
           setFoodName(nameMatch[1].trim());
@@ -348,6 +375,9 @@ Be realistic with calorie estimates. Use standard portion sizes unless the user 
             setAiEstimated(true);
           }
         }
+        if (proteinMatch) setProtein(proteinMatch[1]);
+        if (carbsMatch) setCarbs(carbsMatch[1]);
+        if (fatMatch) setFat(fatMatch[1]);
       }
     } catch (error) {
       console.error('Voice parsing error:', error);
@@ -379,6 +409,9 @@ Be realistic with calorie estimates. Use standard portion sizes unless the user 
       mealType,
       foodName: foodName.trim(),
       calories: calValue,
+      protein: parseInt(protein) || 0,
+      carbs: parseInt(carbs) || 0,
+      fat: parseInt(fat) || 0,
       photoUri: photoUri || '',
       timestamp: new Date().toISOString(),
     });
@@ -410,7 +443,11 @@ Be realistic with calorie estimates. Use standard portion sizes unless the user 
     setTranscriptionText('');
     setVoiceError(null);
     setRecordingDuration(0);
+    setProtein('');
+    setCarbs('');
+    setFat('');
     userEditedCaloriesRef.current = false;
+    userEditedMacrosRef.current = false;
   };
 
   const formatDuration = (seconds: number): string => {
@@ -1205,6 +1242,142 @@ Be realistic with calorie estimates. Use standard portion sizes unless the user 
               Type a food name above and calories will be estimated automatically
             </Text>
           )}
+        </View>
+
+        {/* Macros */}
+        <View style={{ marginBottom: 16 }}>
+          <Text
+            style={{
+              fontFamily: Fonts.medium,
+              fontSize: 12,
+              color: Colors.textMuted,
+              marginBottom: 6,
+              marginLeft: 4,
+              textTransform: 'uppercase',
+              letterSpacing: 0.5,
+            }}
+          >
+            Macros (grams)
+          </Text>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {/* Protein */}
+            <View style={{ flex: 1 }}>
+              <Text
+                style={{
+                  fontFamily: Fonts.medium,
+                  fontSize: 11,
+                  color: Colors.textMuted,
+                  marginBottom: 4,
+                  textAlign: 'center',
+                }}
+              >
+                P
+              </Text>
+              <View
+                style={{
+                  backgroundColor: Colors.surface,
+                  borderRadius: 12,
+                  paddingHorizontal: 10,
+                  paddingVertical: 12,
+                  alignItems: 'center',
+                  borderCurve: 'continuous',
+                }}
+              >
+                <TextInput
+                  value={protein}
+                  onChangeText={(text) => { setProtein(text); userEditedMacrosRef.current = true; }}
+                  placeholder="0"
+                  placeholderTextColor={Colors.textMuted}
+                  keyboardType="number-pad"
+                  style={{
+                    fontFamily: Fonts.semiBold,
+                    fontSize: 15,
+                    color: Colors.text,
+                    textAlign: 'center',
+                    width: '100%',
+                  }}
+                />
+              </View>
+            </View>
+            {/* Carbs */}
+            <View style={{ flex: 1 }}>
+              <Text
+                style={{
+                  fontFamily: Fonts.medium,
+                  fontSize: 11,
+                  color: Colors.textMuted,
+                  marginBottom: 4,
+                  textAlign: 'center',
+                }}
+              >
+                C
+              </Text>
+              <View
+                style={{
+                  backgroundColor: Colors.surface,
+                  borderRadius: 12,
+                  paddingHorizontal: 10,
+                  paddingVertical: 12,
+                  alignItems: 'center',
+                  borderCurve: 'continuous',
+                }}
+              >
+                <TextInput
+                  value={carbs}
+                  onChangeText={(text) => { setCarbs(text); userEditedMacrosRef.current = true; }}
+                  placeholder="0"
+                  placeholderTextColor={Colors.textMuted}
+                  keyboardType="number-pad"
+                  style={{
+                    fontFamily: Fonts.semiBold,
+                    fontSize: 15,
+                    color: Colors.text,
+                    textAlign: 'center',
+                    width: '100%',
+                  }}
+                />
+              </View>
+            </View>
+            {/* Fat */}
+            <View style={{ flex: 1 }}>
+              <Text
+                style={{
+                  fontFamily: Fonts.medium,
+                  fontSize: 11,
+                  color: Colors.textMuted,
+                  marginBottom: 4,
+                  textAlign: 'center',
+                }}
+              >
+                F
+              </Text>
+              <View
+                style={{
+                  backgroundColor: Colors.surface,
+                  borderRadius: 12,
+                  paddingHorizontal: 10,
+                  paddingVertical: 12,
+                  alignItems: 'center',
+                  borderCurve: 'continuous',
+                }}
+              >
+                <TextInput
+                  value={fat}
+                  onChangeText={(text) => { setFat(text); userEditedMacrosRef.current = true; }}
+                  placeholder="0"
+                  placeholderTextColor={Colors.textMuted}
+                  keyboardType="number-pad"
+                  style={{
+                    fontFamily: Fonts.semiBold,
+                    fontSize: 15,
+                    color: Colors.text,
+                    textAlign: 'center',
+                    width: '100%',
+                  }}
+                />
+              </View>
+            </View>
+          </View>
         </View>
 
         {/* Portion Adjustment — shown in camera mode or when base calories exist */}

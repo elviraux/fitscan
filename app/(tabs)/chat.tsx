@@ -84,6 +84,9 @@ Recent weight entries: ${weights.slice(0, 5).map((w) => `${w.date}: ${w.weight} 
         mealType: item.mealType,
         foodName: item.foodName,
         calories: item.calories,
+        protein: item.protein ?? 0,
+        carbs: item.carbs ?? 0,
+        fat: item.fat ?? 0,
         photoUri: '',
         timestamp: new Date().toISOString(),
       });
@@ -263,7 +266,10 @@ Recent weight entries: ${weights.slice(0, 5).map((w) => `${w.date}: ${w.weight} 
     parsedMeals.forEach((meal) => {
       const portion = meal.portion ? ` (${meal.portion})` : '';
       const type = meal.mealType.charAt(0).toUpperCase() + meal.mealType.slice(1);
-      lines.push(`• ${meal.foodName}${portion} — ${meal.calories} cal [${type}]`);
+      const macros = (meal.protein || meal.carbs || meal.fat)
+        ? ` | P: ${meal.protein ?? 0}g C: ${meal.carbs ?? 0}g F: ${meal.fat ?? 0}g`
+        : '';
+      lines.push(`• ${meal.foodName}${portion} — ${meal.calories} cal${macros} [${type}]`);
     });
     lines.push(`\nTotal: ${totalCalories} calories`);
     lines.push('\nShould I save these to your food diary? Tap Confirm or say "yes" to log them.');

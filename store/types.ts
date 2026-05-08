@@ -14,6 +14,10 @@ export interface UserProfile {
 
 export interface Preferences {
   dailyCalorieGoal: number;
+  dailyWaterGoalMl: number;
+  proteinGoalG: number;
+  carbsGoalG: number;
+  fatGoalG: number;
   startingWeight: number;
   goalWeight: number;
   unit: 'kg' | 'lbs';
@@ -31,6 +35,9 @@ export interface MealEntry {
   mealType: 'breakfast' | 'lunch' | 'dinner' | 'snack';
   foodName: string;
   calories: number;
+  protein: number;
+  carbs: number;
+  fat: number;
   photoUri: string;
   timestamp: string;
 }
@@ -42,11 +49,21 @@ export interface WeightEntry {
   timestamp: string;
 }
 
+export interface WaterEntry {
+  id: string;
+  date: string;
+  amount: number;
+  timestamp: string;
+}
+
 export interface ParsedMealItem {
   foodName: string;
   calories: number;
   mealType: 'breakfast' | 'lunch' | 'dinner' | 'snack';
   portion?: string;
+  protein?: number;
+  carbs?: number;
+  fat?: number;
 }
 
 export interface MealParseData {
